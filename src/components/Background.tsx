@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { motionQuery, reducedMotion } from '../lib/motion';
 
 interface Star {
   x: number;
@@ -10,7 +11,7 @@ interface Star {
 }
 
 /**
- * Night field: a procedural dust field with depth, drawn on a 2D canvas.
+ * Ambient dust field: a procedural particle field with depth, drawn on a 2D canvas.
  * Cheap by design (no WebGL, no library): particles drift, parallax with
  * scroll and pointer, and everything stops for reduced motion or a
  * hidden tab. The grid and grain layers are pure CSS.
@@ -24,8 +25,8 @@ export function Background() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let reduced = motionQuery.matches;
+    const motion = window.matchMedia(motionQuery);
+    let reduced = reducedMotion();
     let width = 0;
     let height = 0;
     let dpr = 1;
@@ -114,7 +115,7 @@ export function Background() {
     };
 
     const onMotionChange = () => {
-      reduced = motionQuery.matches;
+      reduced = reducedMotion();
       if (reduced) {
         stop();
         draw(0);
@@ -140,7 +141,7 @@ export function Background() {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('pointermove', onPointer, { passive: true });
     document.addEventListener('visibilitychange', onVisibility);
-    motionQuery.addEventListener('change', onMotionChange);
+    motion.addEventListener('change', onMotionChange);
 
     return () => {
       stop();
@@ -148,7 +149,7 @@ export function Background() {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('pointermove', onPointer);
       document.removeEventListener('visibilitychange', onVisibility);
-      motionQuery.removeEventListener('change', onMotionChange);
+      motion.removeEventListener('change', onMotionChange);
     };
   }, []);
 

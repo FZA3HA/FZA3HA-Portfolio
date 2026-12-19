@@ -1,12 +1,12 @@
 # FZA3HA Portfolio 2.0
 
-الموقع الشخصي لـ **FZA3HA — Software Engineer**: هوية بصرية مستقلة **Night Field** (فحم داكن + نص عظمي + إشارة قرمزية محروقة واحدة، هندسة معمارية وتايبوغرافي تحريري)، مشاريع بدراسات حالة مستقلة، عربي + إنجليزي، وثيم داكن فقط.
+الموقع الشخصي لـ **FZA3HA — Software Engineer**: هوية **Instrument** — جهاز إشارة داكن بحقل خطي ثلاثي الأبعاد على Canvas، إشارة جمرية واحدة، تايبوغرافي تحريري (Space Grotesk / Reem Kufi / IBM Plex Sans Arabic / IBM Plex Mono)، عربي + إنجليزي، وثيم داكن فقط.
 
 - **Stack:** React 19 · TypeScript · Vite 8 · Motion · Lucide · React Icons (`fa6`) · Vitest
-- **النشر:** GitHub Pages (Static، بدون Backend)
+- **النشر:** GitHub Pages (Static، بدون Backend) → https://fza3ha.github.io/FZA3HA-Portfolio/
 - **المحتوى:** ملفات TypeScript في `src/data/`
 
-> هذا مشروع مستقل تمامًا عن الموقع القديم (`E:\مواقع\1212`). القديم لم يُعدّل.
+> هذا مشروع مستقل تمامًا عن الموقع القديم (`E:\مواقع\1212`). القديم لم يُعدّل (قراءة فقط).
 
 ---
 
@@ -33,30 +33,33 @@ npm run dev        # http://localhost:5173
 
 ## الهوية البصرية
 
-- **Night Field** — محطة إشارة في حقل ليلي: فحم داكن، نص عظمي، وإشارة قرمزية محروقة واحدة. المصدر الوحيد للألوان: `src/styles/tokens.css`.
-  - خلفيات الفحم: `--void #070806` · `--ink #0b0c0a` · `--ink-2 #121411` · `--ink-3 #191c17` · `--ink-4 #23271f` · `--paper #050604`.
-  - نصوص عظمية/طبشورية: `--chalk #ece8db` · `--chalk-soft #cfcabd` · `--muted #a09b8c` · `--dim #8a8577`.
-  - **إشارة واحدة فقط:** `--beacon #ff5c33` (hover `#ff7a57` · deep `#a6361a` · نص فوقها `#140a06`) — ممنوع accent لكل مشروع/قسم أو أصفر ليموني/نيون أو بنفسجي/وردي AI-style أو gradients مبالغة.
+- **Instrument** — المصدر الوحيد للألوان: `src/styles/tokens.css`.
+  - خلفيات أوبسيديان: `--void #050706` · `--ink #070a09` · `--ink-2 #0c110f` · `--ink-3 #121915` · `--ink-4 #1b231e` · `--paper #050706`.
+  - نص طبشوري: `--chalk #e8e4d8` · `--chalk-soft #c3c0b3` · `--muted #8f978e` · `--dim #838b82`.
+  - **إشارة جمرية واحدة فقط:** `--beacon #ff5c33` (hover `#ff7a57` · deep `#a6361a` · نص فوقها `#140a06`) — ممنوع accent لكل مشروع أو قسم، وممنوع ليموني/نيون أو بنفسجي/وردي AI-style أو gradients مبالغة.
   - `--danger #ff7a66` للحالات الوظيفية فقط.
-  - الشيت المدخّن (`--sheet`) خاص بـCase ONE DENTAL LAB فقط، وكل الـCases في بيئات داكنة متدرجة.
-- **الخطوط:** Syne (Latin display) · Reem Kufi (Arabic display) · IBM Plex Sans Arabic (body) · Space Mono (technical labels).
-- **أيقونات البراند الرسمية:** `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للأيقونات الوظيفية العامة فقط.
+  - الشيت المدخّن (`--sheet`) خاص بـCase ONE DENTAL LAB فقط، وكل الـCases بيئات داكنة.
+- **الخطوط:** Space Grotesk (لاتيني Display) · Reem Kufi (عربي Display) · IBM Plex Sans Arabic (نص) · IBM Plex Mono (تقني).
+- **الأيقونات:** أيقونات البراند الرسمية من `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للوظائف العامة فقط.
 - اللوجو الرسمي `public/logo/emblem.webp` يُعرض كما هو (`object-fit: contain`).
-- `favicon.svg`/`monogram.svg` بخلفية/حلقات الهوية الحالية وشكل المونوجرام الفضي محفوظ · `og.jpg` 1200×630 بالهوية الحالية · `theme-color #0b0c0a`.
+- `favicon.svg`/`monogram.svg` بهوية Instrument · `og.jpg` 1200×630 · `theme-color #070a09`.
 
 ## البنية
 
 ```
 src/
-  components/   Nav · Footer · Intro · Reveal · Background · ProjectCard · Pending · Seo · SocialIcon · ScrollManager
-  data/         site.ts · projects.ts · telegram.ts · types.ts  ← المحتوى هنا
+  components/   Nav · Footer · Intro · Reveal · Background · ProjectCard · Pending · Seo · SocialIcon
+                Clock · SignalField · StationDial · StationReadout · Telemetry
+  data/         site.ts · projects.ts · types.ts  ← المحتوى هنا
   hooks/        useLang.tsx
   layouts/      SiteLayout.tsx
-  lib/          i18n.ts · assets.ts · routes.ts · projectStyle.ts
+  lib/          i18n.ts · assets.ts · routes.ts · projectStyle.ts · stations.ts
+                signal.ts (توقيعات المحطات) · signalEngine.ts (محرك الكانفاس) · motion.ts
   pages/        Home · ProjectPage · NotFound
     cases/      SkyvCase · DentalCase · WeddingCase · ImsakiyahCase · GenericCase + parts
-  sections/     Hero · About · Work · Expertise · Contact
+  sections/     Instrument · About · Work · Expertise · Contact
   styles/       tokens · base · layout · sections · pages
+infra/          telegram-worker/ (Worker اختياري للتوكن على السيرفر)
 docs/           المواصفات + دليل إضافة المشاريع
 reports/        تقارير الاختبارات والقرارات والمعلومات الناقصة
 .opencode/      Skills المشروع (fza3ha-portfolio + add-project)
@@ -68,10 +71,10 @@ reports/        تقارير الاختبارات والقرارات والمع�
 | --- | --- | --- | --- | --- |
 | 01 | skyV | `skyv` | `.sky` — شيت إصدار/موديول | `app` |
 | 02 | ONE DENTAL LABORATORY | `one-dental-lab` | `.dental` — شيت عيادة على سطح داكن مدخّن | `browser` |
-| 03 | Wedding Invitation | `wedding-invitation` | `.wedding` — كارت دعوة بخط العرض | `phone` |
+| 03 | Wedding Invitation | `wedding-invitation` | `.wedding` — كارت دعوة تحريري | `phone` |
 | 04 | FZA3HA Imsakiyah | `imsakiyah` | `.ims` — هلال داكن ونسختين Full + Lite | `dual` |
 
-كل المشاريع بنفس الإشارة القرمزية الواحدة — التمييز بالتايبوغرافي/التكوين/الفريم. أي مشروع جديد بدون تصميم مخصص بيستخدم `GenericCase` (9 أقسام مرقّمة).
+كل المشاريع بنفس الإشارة الواحدة — التمييز بالتايبوغرافي/التكوين/الفريم. أي مشروع جديد بدون تصميم مخصص بيستخدم `GenericCase` (9 أقسام مرقّمة).
 
 ## إضافة مشروع جديد
 
@@ -80,7 +83,7 @@ reports/        تقارير الاختبارات والقرارات والمع�
 - الدليل البشري: [`docs/ADD_PROJECT.md`](docs/ADD_PROJECT.md)
 - Skill التشغيل: [`.opencode/skills/add-project/SKILL.md`](.opencode/skills/add-project/SKILL.md)
 
-الاختصار: اكتب لـOpenCode «أضف مشروع جديد: <الرابط>» — يفحص الموقع أو ملف البرنامج، يعرض كل معلومة على حدة (مؤكد/غير مؤكد + الدليل)، تستنى موافقتك/رفضك/تعديلك لكل بند، وبعدين يضيفه في `src/data/projects.ts` وصفحة الدراسة والقائمة ويختبره.
+اختصار: اكتب لـOpenCode «أضف مشروع جديد: <الرابط>» — يفحص الموقع أو ملف البرنامج، يعرض كل معلومة على حدة (مؤكد/غير مؤكد + الدليل)، تستنى موافقتك/رفضك/تعديلك لكل بند، وبعدين يضيفه.
 
 ### إضافة يدوية سريعة (للمطوّر)
 
@@ -95,7 +98,7 @@ reports/        تقارير الاختبارات والقرارات والمع�
   year: '2026',               // '' لو غير مؤكد
   status: 'live',             // 'live' | 'wip'
   summary: { ar: '…', en: '…' },
-  image: '/projects/my-project.jpg',   // الصورة في public/projects
+  image: '/projects/my-project.jpg',
   tags: ['TypeScript'],
   links: [{ label: { ar: 'زيارة الموقع', en: 'Visit site' }, url: 'https://…', kind: 'live' }],
   caseStudy: {
@@ -107,27 +110,26 @@ reports/        تقارير الاختبارات والقرارات والمع�
 ```
 
 - أي حقل فاضي بيظهر كبلوك **"بيانات لسه محتاجة"** بدل ما نخترع محتوى.
-- اختياري: ضيف شكل الفريم في `src/lib/projectStyle.ts` (`projectFrame` — app/browser/phone/dual فقط، بدون ألوان) + ضيف روابط المشروع في `public/sitemap.xml`.
-- لتخصيص تصميم Case: أنشئ `src/pages/cases/<Name>Case.tsx` وسجّله في `caseViews` داخل `src/pages/ProjectPage.tsx` وأضف CSS في `src/styles/pages.css` باستخدام توكنز الهوية فقط (ممنوع accent جديد).
+- اختياري: ضيف شكل الفريم في `src/lib/projectStyle.ts` (`projectFrame` — app/browser/phone/dual فقط) + روابط المشروع في `public/sitemap.xml`.
+- لتخصيص تصميم Case: أنشئ `src/pages/cases/<Name>Case.tsx` وسجّله في `caseViews` داخل `src/pages/ProjectPage.tsx` وأضف CSS في `src/styles/pages.css` باستخدام توكنز الهوية فقط.
 
 ## النشر على GitHub Pages
 
-1. اعمل ريبو باسم `FZA3HA-Portfolio` (أو عدّل `base` في `vite.config.ts` لو الاسم مختلف).
-2. Settings → Pages → Source = **GitHub Actions**.
-3. Push على `main` → `.github/workflows/deploy.yml` يبني وينشر.
-4. الموقع: `https://fza3ha.github.io/FZA3HA-Portfolio/`
+1. ريبو `FZA3HA-Portfolio` + Pages → Source = **GitHub Actions**.
+2. Push على `main` → `.github/workflows/deploy.yml` يبني وينشر.
+3. الموقع: `https://fza3ha.github.io/FZA3HA-Portfolio/`
 
 > الـWorkflow بيحوّل `index.html` إلى `404.html` عشان مسارات الـSPA تفتح مباشرة.
 
 ## التواصل والتلجرام
 
 - الإيميل: `fza3ha10@gmail.com` · التلجرام الرسمي: [`@FZA3HA_contact_bot`](https://t.me/FZA3HA_contact_bot)
-- الفورم (اسم + إيميل اختياري + رسالة) يرسل لـTelegram Bot API:
-  - **الوضع المباشر (الافتراضي):** بيانات بوت التواصل في `src/data/telegram.ts` تُضمَّن في الـbundle العام — مصرّح بها لبوت التواصل فقط، وممنوع طباعة التوكن أو نشره في تقارير/وثائق. لو غابت الإعدادات كلها يرجع الفورم إلى `mailto`.
-  - **الوضع المفضّل أمنيًا (Worker):** انشر Worker صغير يحمل التوكن في السيرفر واستقبل `POST` JSON `{ name, email, message }` ثم أعِد `{ ok: true }`، وحط رابطه في `.env`:
-    `VITE_TG_ENDPOINT=https://...` — وقتها الـWorker يُستخدم بدل الإرسال المباشر.
-  - Overrides اختيارية: `VITE_TG_BOT_TOKEN` و`VITE_TG_CHAT_ID` (راجع `.env.example`).
-- الرسالة تُرسل نصًا عاديًا بدون `parse_mode` + حقل honeypot مخفي + حدود 80/120/2000 حرف.
+- الفورم (اسم + إيميل اختياري + رسالة):
+  - **الطريقة الآمنة (Worker):** انشر الـWorker الموجود في [`infra/telegram-worker/`](infra/telegram-worker/README.md) — التوكن يبقى Secret على السيرفر — وحط رابطه في `.env`:
+    `VITE_TG_ENDPOINT=https://...`
+  - من غير الرابط: الفورم يرجع لـ`mailto` (فتح برنامج البريد) بشكل آمن.
+  - **مفيش أي Token أو Secret في كود الموقع أو متغيرات `VITE_`** — والرسالة تُرسل نصًا عاديًا بدون `parse_mode` مع honeypot وحدود 80/120/2000.
+- **مهم:** التوكن القديم كان مكشوفًا في تاريخ الريبو والحزمة المنشورة سابقًا، ولازم يتعمله Revoke/تدوير من BotFather (مفيش API لإبطاله). التفاصيل في `reports/PENDING_INFORMATION.md`.
 
 ## Docs & Reports
 

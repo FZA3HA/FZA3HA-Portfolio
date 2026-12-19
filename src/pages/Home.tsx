@@ -1,5 +1,5 @@
 import { Seo } from '../components/Seo';
-import { Hero } from '../sections/Hero';
+import { Instrument } from '../sections/Instrument';
 import { About } from '../sections/About';
 import { Work } from '../sections/Work';
 import { Expertise } from '../sections/Expertise';
@@ -12,7 +12,7 @@ export function Home() {
   return (
     <>
       <Seo title={t('meta.title')} description={t('meta.desc')} />
-      <Hero />
+      <Instrument />
       <About />
       <Work />
       <Expertise />

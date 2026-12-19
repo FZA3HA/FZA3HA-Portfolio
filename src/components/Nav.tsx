@@ -5,6 +5,7 @@ import { site } from '../data/site';
 import { useLang } from '../hooks/useLang';
 import { asset } from '../lib/assets';
 import { homePath } from '../lib/routes';
+import { Clock } from './Clock';
 import type { StringKey } from '../lib/i18n';
 
 const links: { no: string; hash: string; key: StringKey }[] = [
@@ -83,6 +84,7 @@ export function Nav() {
               <span className="nav-status__dot" />
               {pick(site.availability)}
             </span>
+            <Clock />
             <button
               type="button"
               className="lang-toggle"

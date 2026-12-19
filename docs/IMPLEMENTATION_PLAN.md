@@ -1,6 +1,6 @@
 # FZA3HA Portfolio 2.0 — Implementation Plan
 
-> الحالة: v2.0 منفّذ ومُختبر محليًا (هوية Night Field بإشارة قرمزية واحدة + اختبار شامل). آخر تحديث: 2026-12-19.
+> الحالة: v2.0 منفّذ ومُختبر ومنشور (هوية **Instrument** + حقل إشارة تفاعلي + اختبار شامل). آخر تحديث: 2026-12-19.
 
 ## 1. المعمارية
 
@@ -11,10 +11,10 @@ URL ──▶ React Router (basename = BASE_URL)
           │
           └── LangProvider (ar/en + dir من المسار)
                 │
-                └── SiteLayout ── Skip link / Nav / Mobile menu / Intro / Background / Footer
-                      └── Routes
+                └── SiteLayout ── Skip link / Background / Intro / Nav / Footer
+                      └── main
                             ├── Home (/) + (/en)
-                            │     Hero · About · Work · Expertise · Contact
+                            │     Instrument · About · Work · Expertise · Contact
                             ├── ProjectPage (/projects/:slug) + (/en/projects/:slug)
                             │     ├── SkyvCase      (.sky)
                             │     ├── DentalCase    (.dental)
@@ -24,10 +24,9 @@ URL ──▶ React Router (basename = BASE_URL)
                             └── * → NotFound
 ```
 
-- كل النصوص في طبقة بيانات واحدة (`src/data/`) + قاموس واجهة (`src/lib/i18n.ts`).
-- مفيش طلبات شبكة لمحتوى الموقع → لا Loading states معقدة.
-- الصور من `public/` عبر `asset()` (تحل مسار الـbase).
-- الفورم يتصل بـTelegram Bot API (مباشرة أو عبر Worker اختياري) — بدون Backend خاص.
+- كل النصوص في `src/data/` + قاموس `src/lib/i18n.ts`.
+- محرك الإشارة `src/lib/signalEngine.ts` مستقل عن React، وتوقيعات المحطات في `src/lib/signal.ts`.
+- الفورم يرسل لـWorker اختياري (`VITE_TG_ENDPOINT`) أو mailto — بدون أي سر في الواجهة.
 
 ## 2. Stack (المثبّت فعليًا في `package.json`)
 
@@ -38,10 +37,12 @@ URL ──▶ React Router (basename = BASE_URL)
 | React Router DOM | ^7.18.8 | Routing |
 | Motion | ^15.0.3 | حركة الـReveal |
 | Lucide React | ^1.94.0 | الأيقونات الوظيفية العامة |
-| React Icons | ^5.7.0 | أيقونات البراند الرسمية (`fa6` + `FaLink` fallback) |
+| React Icons | ^5.7.0 | أيقونات البراند الرسمية (`fa6`) |
 | Vite | ^8.4.4 | Build + Dev Server |
 | TypeScript | ^7.1.2 | الأنواع |
 | Vitest | ^5.1.2 | الاختبارات |
+
+مفيش مكتبة 3D/WebGL: العمق عبر إسقاط منظوري رياضي على Canvas 2D + CSS transforms.
 
 ## 3. هيكل الملفات
 
@@ -49,101 +50,95 @@ URL ──▶ React Router (basename = BASE_URL)
 FZA3HA-Portfolio/
 ├── docs/                     PROJECT_SPEC · BRAND_GUIDELINES · DESIGN_SYSTEM · CONTENT_PLAN · IMPLEMENTATION_PLAN · ADD_PROJECT
 ├── reports/                  TEST_REPORT · DECISIONS_LOG · PENDING_INFORMATION
-├── public/                   logo/emblem.webp · monogram.svg · favicon.svg · og.jpg · projects/ · robots.txt · sitemap.xml
+├── infra/telegram-worker/    worker.js · wrangler.toml · README.md (توكن السيرفر فقط)
+├── public/                   logo/ · monogram.svg · favicon.svg · og.jpg · projects/ · robots.txt · sitemap.xml
 ├── src/
-│   ├── components/           Nav · Footer · Intro · Reveal · Background · ProjectCard · Pending · Seo · SocialIcon · ScrollManager
-│   ├── data/                 site.ts · projects.ts · telegram.ts · types.ts · projects.test.ts
+│   ├── components/           Nav · Footer · Intro · Reveal · Background · ProjectCard · Pending · Seo · SocialIcon · Clock · SignalField · StationDial · StationReadout · Telemetry · ScrollManager
+│   ├── data/                 site.ts · projects.ts · types.ts · projects.test.ts
 │   ├── hooks/                useLang.tsx
 │   ├── layouts/              SiteLayout.tsx
-│   ├── lib/                  i18n.ts · i18n.test.ts · assets.ts · routes.ts · projectStyle.ts
+│   ├── lib/                  i18n.ts · assets.ts · routes.ts · projectStyle.ts · stations.ts · signal.ts · signalEngine.ts · motion.ts · i18n.test.ts
 │   ├── pages/                Home.tsx · ProjectPage.tsx · NotFound.tsx
 │   │   └── cases/            parts.tsx · SkyvCase · DentalCase · WeddingCase · ImsakiyahCase · GenericCase
-│   ├── sections/             Hero · About · Work · Expertise · Contact
+│   ├── sections/             Instrument · About · Work · Expertise · Contact
 │   ├── styles/               tokens · base · layout · sections · pages
 │   ├── App.tsx               Router + Routes
-│   └── main.tsx              Entry + CSS imports
+│   └── main.tsx              Entry + CSS imports + motion override
 ├── .github/workflows/        deploy.yml
-├── .opencode/skills/         fza3ha-portfolio/SKILL.md · add-project/SKILL.md
-├── index.html
-├── vite.config.ts
-├── .env.example
-└── package.json
+├── .opencode/skills/          fza3ha-portfolio/SKILL.md · add-project/SKILL.md
+├── index.html · vite.config.ts · .env.example · package.json
 ```
 
 ## 4. القرارات التقنية
 
 | القرار | السبب |
 | --- | --- |
-| `base: '/FZA3HA-Portfolio/'` في الإنتاج فقط | GitHub Pages يخدم المشروع تحت مسار اسم الريبو؛ التطوير يفضل على `/` |
+| `base: '/FZA3HA-Portfolio/'` في الإنتاج فقط | GitHub Pages يخدم المشروع تحت مسار اسم الريبو |
 | `BrowserRouter basename = BASE_URL` | نفس منطق المسار في Vite والراوتر |
-| `404.html` = نسخة `index.html` (محليًا وفي الـworkflow) | GitHub Pages مفيهاش SPA fallback |
+| `404.html` = نسخة `index.html` محليًا وفي الـworkflow | GitHub Pages مفيهاش SPA fallback |
 | اللغة من الـURL مش من localStorage | روابط قابلة للمشاركة + SEO مستقل لكل لغة |
-| قاموس i18n خاص Type-safe بدل مكتبة | المحتاج بسيط، والمكتبات هتضيف وزن بدون فايدة |
-| الداتا TypeScript مش JSON | تحقق أثناء البناء + autocomplete |
-| `asset()` تحل مسارات public مع الـbase | عشان الصور تفتح تحت الـsub-path |
-| بلوكات Pending للمحتوى الناقص | احترام قاعدة عدم اختراع المعلومات |
-| هوية Night Field: توكنز فحم/عظمي/قرمزي واحد (`tokens.css`) | هوية مستقلة موحّدة: Night ground / Chalk / One ember signal |
-| نظام خطوط Night Field: Syne (لاتيني Display) + Reem Kufi (عربي Display) + IBM Plex Sans Arabic (نص) + Space Mono (تقني) | عيّنات مرندرة فعلًا لعربي وإنجليزي قبل الاختيار؛ Syne هندسي مميز وReem Kufi معماري كوفي ويناسبان هوية "محطة الإشارة" |
-| `projectStyle.ts` = `projectFrame` فقط (app/browser/phone/dual) | التمييز بين المشاريع بالتايبوغرافي والتكوين والفريم — بدون accent لوني لكل مشروع |
-| 4 تصاميم Case مستقلة + `GenericCase` fallback — كلها بالقرمزي الواحد | كل مشروع بتجربة تناسب عالمه وتلتزم بنفس الهوية؛ أي مشروع جديد يشتغل فورًا |
-| أيقونات البراند من `react-icons/fa6` عبر `SocialIcon` | شعارات رسمية بدل الرسم اليدوي؛ Lucide للوظائف العامة فقط |
-| حذف الـCustom Cursor | المؤشر الأصلي فقط — أبسط وأأمن |
-| حذف قسم الرحلة نهائيًا | قرار المستخدم — مفيش قسم بديل يحكيها |
-| Intro في `sessionStorage` (2.3s) وبيتخطى مع Reduced Motion | مرة واحدة لكل جلسة + احترام تفضيل المستخدم |
-| فورم التواصل: إرسال مباشر لـTelegram Bot API ببيانات `src/data/telegram.ts` + Worker اختياري `VITE_TG_ENDPOINT` + mailto fallback | يشتغل out-of-the-box على استضافة ثابتة؛ الـWorker أفضل أمنيًا (التوكن بره الـbundle) |
-| نص Telegram plain بدون `parse_mode` + honeypot `company` + حدود 80/120/2000 | المحتوى المدخل يفضل خامل + تقليل السبام |
-| `og.jpg` 1200×630 مولّدة بكارت HTML بالهوية القرمزية + `favicon.svg`/`monogram.svg` محدّثين | Social preview وفافيكون مطابقين للهوية |
-| إضافة المشاريع عبر OpenCode فقط (Skill + Docs) | مفيش Backend/CMS/AI Agent؛ الموافقة بند بند قبل أي إضافة |
-| المشروع في `D:\Projects\FZA3HA-Portfolio` | استقلال عن الموقع القديم والتزامًا بقاعدة عدم الكتابة على `C:` |
+| قاموس i18n Type-safe خاص | المحتاج بسيط بدون مكتبة |
+| الداتا TypeScript | تحقق أثناء البناء + autocomplete |
+| `asset()` للحل مع الـbase | الصور تفتح تحت الـsub-path |
+| بلوكات Pending للمحتوى الناقص | عدم اختراع المعلومات |
+| **هوية Instrument:** توكنز أوبسيديان/طبشور/جمرة واحدة | الهوية المعتمدة من Prototype 0.1: جهاز إشارة داكن |
+| Space Grotesk + Reem Kufi + IBM Plex Sans Arabic + IBM Plex Mono | عيّنات مرندرة فعلًا لعربي/إنجليزي قبل الاختيار |
+| **محرك إشارة** Canvas 2D بإسقاط 3D حقيقي (`signalEngine.ts`) | عمق وتفاعل ومعنى بتكلفة أقل من WebGL، مع أداء موبايل ممتاز |
+| توقيع بصري مجرد لكل مشروع (`signal.ts`) | تمييز المحطات بدون أي ادعاء عن مميزات المشروع |
+| المقياس (Dial) هو تنقل المشاريع الوحيد | تطبيق المفهوم: بدون Navbar تقليدي أو كروت مشاريع |
+| `projectStyle.ts` = `projectFrame` فقط | بدون accent لوني لكل مشروع |
+| 4 تصاميم Case + `GenericCase` | كل مشروع بتجربته داخل نفس الهوية |
+| **فورم التواصل عبر Worker فقط** (`VITE_TG_ENDPOINT`) + mailto fallback | ممنوع أي Secret في `VITE_` أو الـbundle؛ الـWorker في `infra/telegram-worker` |
+| حذف `src/data/telegram.ts` بالكامل | التوكن كان مكشوفًا في الحزمة العامة |
+| `?motion=reduce` + إعداد النظام | اختبار Reduced Motion فعليًا وقابلية فرض الوضع الهادئ |
+| `react-icons/fa6` للبراند + Lucide للوظائف | شعارات رسمية بدل الرسم اليدوي |
+| `og.jpg` 1200×630 و`favicon.svg`/`monogram.svg` بهوية Instrument | اتساق المشاركة والفافيكون |
+| إضافة المشاريع عبر OpenCode فقط (Skill + Docs) | مفيش Backend/CMS/AI Agent |
+| المشروع في `D:\Projects\FZA3HA-Portfolio` | استقلال عن القديم + قاعدة عدم الكتابة على `C:` |
 
 ## 5. الاختبار
 
 | النوع | الأداة | الملف / الطريقة |
 | --- | --- | --- |
-| Unit: بيانات المشاريع | Vitest | `src/data/projects.test.ts` |
+| Unit: البيانات | Vitest | `src/data/projects.test.ts` |
 | Unit: i18n | Vitest | `src/lib/i18n.test.ts` |
 | Types | `tsc --noEmit` | `npm run typecheck` |
 | Build | `vite build` | `npm run build` |
-| Browser QA (Desktop/Mobile) | Browser MCP + iframe harness مؤقت لـ320–430 | النتائج في `reports/TEST_REPORT.md` |
-| Lighthouse | أدوات المتصفح Lighthouse | الرئيسية AR/EN + Case — النتائج في `reports/TEST_REPORT.md` |
+| Browser QA | Browser MCP + iframe harness مؤقت (320–1440) | النتائج في `reports/TEST_REPORT.md` |
+| Lighthouse | أدوات المتصفح Lighthouse | كل الصفحات |
+| Reduced Motion | `?motion=reduce` + إعداد النظام | فحص ثبات الكانفاس وتوقّف الحركة |
 
 ## 6. النشر
 
 `.github/workflows/deploy.yml` (GitHub Actions → GitHub Pages):
 
-1. `npm ci`
-2. `npm test`
-3. `npm run build`
-4. `cp dist/index.html dist/404.html`
-5. Upload artifact → Deploy على GitHub Pages.
+1. `npm ci` → 2. `npm test` → 3. `npm run build` → 4. `cp dist/index.html dist/404.html` → 5. upload/deploy.
 
-**لم يتم أي push أو نشر أثناء التنفيذ** (مفيش ريموت/صلاحيات، والنشر قرار خارجي نهائي).
+الموقع: **https://fza3ha.github.io/FZA3HA-Portfolio/** · الريبو: `https://github.com/FZA3HA/FZA3HA-Portfolio`.
 
 ## 7. المراحل
 
 | # | المرحلة | الحالة |
 | --- | --- | --- |
 | 1 | Setup & Docs | ✅ |
-| 2 | Design System (Night Field) | ✅ |
-| 3 | Core Layout (Nav/Footer/Intro/Background) | ✅ |
-| 4 | Main Sections (Hero/About/Work/Expertise/Contact) | ✅ |
-| 5 | Case Studies (4 تصاميم + GenericCase) | ✅ |
-| 6 | Motion & Interaction | ✅ |
-| 7 | Responsive & Quality | ✅ |
-| 8 | Content Integration (المؤكد فقط) | ✅ |
-| 9 | Add-project Skill & Docs | ✅ |
-| 10 | OG Image + Docs Cleanup | ✅ |
-| 11 | توحيد الهوية: إشارة قرمزية واحدة + أيقونات براند رسمية + تنظيف الألوان القديمة | ✅ |
-| 12 | Mobile QA 320–430 + أهداف اللمس 44×44 + Lighthouse 100 | ✅ |
-| 13 | Deployment | ⏳ جاهز، غير منشور |
-| 14 | Final Review | ✅ تقرير نهائي |
+| 2 | Design System (Instrument) | ✅ |
+| 3 | Core Layout (Status rail/Footer/Intro/Background) | ✅ |
+| 4 | Instrument console (Signal field + Readout + Telemetry + Dial) | ✅ |
+| 5 | Sections (About/Work/Expertise/Contact) | ✅ |
+| 6 | Case Studies (4 تصاميم + GenericCase) | ✅ |
+| 7 | Motion & Interaction | ✅ |
+| 8 | Responsive & Accessibility (320–1440, Lighthouse 100) | ✅ |
+| 9 | Content Integration (المؤكد فقط) | ✅ |
+| 10 | Add-project Skill & Docs | ✅ |
+| 11 | Security: إزالة توكن التواصل + Worker + Motion override | ✅ |
+| 12 | Deployment على GitHub Pages | ✅ |
+| 13 | Final Review | ✅ `reports/TEST_REPORT.md` |
 
 ## 8. تطويرات لاحقة
 
 - استبدال اللوجو بنسخة أعلى جودة (لو متاحة).
-- بيانات Case Studies الحقيقية + لقطات شاشة إضافية.
-- Worker لتليجرام (`VITE_TG_ENDPOINT`) + تدوير توكن بوت التواصل وإزالته من الـbundle.
-- مستويات المهارات (لو المستخدم اعتمدها).
-- روابط سوشيال إضافية مؤكدة.
+- بيانات Case Studies الحقيقية + لقطات إضافية.
+- نشر Worker التلجرام وتدوير التوكن القديم (راجع `PENDING_INFORMATION.md`).
+- مستويات المهارات (لو اعتمدها المستخدم).
 - دومين مخصص → تحديث OG/canonical/sitemap.
-- إضافة مشاريع جديدة عبر OpenCode باستخدام Skill `add-project`.
+- إضافة مشاريع جديدة عبر OpenCode (`add-project`).

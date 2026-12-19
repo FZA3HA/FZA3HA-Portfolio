@@ -1,6 +1,6 @@
 ---
 name: fza3ha-portfolio
-description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfolio). Use for any task touching this project — code, design, content, tests, docs or deployment. Covers the brand identity (Night Field — single copper signal), design standards, code rules, task workflow, testing requirements, acceptance criteria and reporting format.
+description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfolio). Use for any task touching this project — code, design, content, tests, docs or deployment. Covers the brand identity (Instrument — single copper signal), design standards, code rules, task workflow, testing requirements, acceptance criteria and reporting format.
 ---
 
 # FZA3HA Portfolio 2.0 — Project Skill
@@ -14,23 +14,23 @@ description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfoli
 
 بناء هوية رقمية احترافية تعرض FZA3HA ومشاريعه وطريقة تفكيره، وتساعده على جذب العملاء والفرص. الموقع مستقل تمامًا عن الموقع القديم `E:\مواقع\1212` الذي **لا يُعدّل ولا يُنقل ولا يُحذف منه أي شيء** (قراءة فقط).
 
-## 2. الهوية البصرية (ثابتة — Night Field)
+## 2. الهوية البصرية (ثابتة — Instrument)
 
 - الاسم: FZA3HA · المسمى: SOFTWARE ENGINEER.
-- Style: **Night Field** — محطة إشارة في حقل ليلي · Architectural / Editorial / Technical · Dark only.
+- Style: **Instrument** — محطة إشارة في حقل ليلي · Architectural / Editorial / Technical · Dark only.
 - الألوان الأساسية (`src/styles/tokens.css` هو المصدر الوحيد):
-  - خلفيات الفحم الداكنة: `--void #070806` · `--ink #0b0c0a` · `--ink-2 #121411` · `--ink-3 #191c17` · `--ink-4 #23271f` · `--paper #050604`.
-  - نصوص عظمية/طبشورية: `--chalk #ece8db` · `--chalk-soft #cfcabd` · `--muted #a09b8c` · `--dim #8a8577`.
+  - خلفيات الفحم الداكنة: `--void #070806` · `--ink #070a09` · `--ink-2 #0c110f` · `--ink-3 #121915` · `--ink-4 #1b231e` · `--paper #050706`.
+  - نصوص عظمية/طبشورية: `--chalk #e8e4d8` · `--chalk-soft #c3c0b3` · `--muted #8f978e` · `--dim #838b82`.
   - **إشارة واحدة فقط (قرمزي محروق):** `--beacon #ff5c33` · hover `--beacon-hover #ff7a57` · deep `--beacon-deep #a6361a` · نص فوقها `--beacon-ink #140a06`.
   - `--danger #ff7a66` — للحالات الوظيفية (خطأ) فقط.
   - قنوات الشفافية: `--ink-rgb`, `--chalk-rgb`, `--beacon-rgb`, `--beacon-deep-rgb`.
-  - شيت Dental داكن مدخّن (ONE DENTAL LAB فقط): `--sheet #16170f` · `--sheet-2 #1d1e15` · `--sheet-3 #101108` · `--sheet-ink #ece8db` · `--sheet-text #cfcabd` · `--sheet-muted #a8a394` · `--sheet-dim #918c7e` · `--sheet-beacon #ff6a44`.
+  - شيت Dental داكن مدخّن (ONE DENTAL LAB فقط): `--sheet #12150f` · `--sheet-2 #181c14` · `--sheet-3 #0d100a` · `--sheet-ink #e8e4d8` · `--sheet-text #c3c0b3` · `--sheet-muted #a3a798` · `--sheet-dim #8d9283` · `--sheet-beacon #ff6a44`.
 - **إشارة واحدة لكل الموقع وكل الـCase Studies:** ممنوع accent لكل مشروع أو قسم، وممنوع أصفر ليموني/نيون أو بنفسجي/وردي AI-style، وممنوع gradients/توهجات مبالغة. التمييز بين المشاريع بالتايبوغرافي والتكوين والفريم فقط.
 - الأيقونات: **أيقونات البراند الرسمية** من `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للأيقونات الوظيفية العامة فقط.
-- الخطوط: **Syne** (Latin display) · **Reem Kufi** (Arabic display عبر fallback) · **IBM Plex Sans Arabic** (body) · **Space Mono** (ليبلات/فهرس/ميتا).
+- الخطوط: **Space Grotesk** (Latin display) · **Reem Kufi** (Arabic display عبر fallback) · **IBM Plex Sans Arabic** (body) · **IBM Plex Mono** (ليبلات/فهرس/ميتا).
 - اللوجو الرسمي `public/logo/emblem.webp` — **لا تتغيّر هويته** (ممنوع إعادة رسم/قص/تمطيط/إعادة تلوين). يُعرض `object-fit: contain` مع مساحة حماية.
-- `favicon.svg` (خلفية `#0b0c0a` + ring `#23271f`) و`monogram.svg` (ring `#23271f`/`#191c17`) — شكل المونوجرام الفضي محفوظ، للفافيكون والـplaceholder فقط.
-- `og.jpg` 1200×630 بالهوية الحالية، و`theme-color` في `index.html` = `#0b0c0a`.
+- `favicon.svg` (خلفية `#070a09` + ring `#1b231e`) و`monogram.svg` (ring `#1b231e`/`#121915`) — شكل المونوجرام الفضي محفوظ، للفافيكون والـplaceholder فقط.
+- `og.jpg` 1200×630 بالهوية الحالية، و`theme-color` في `index.html` = `#070a09`.
 - الخلفية داكنة دائمًا (Dark mode فقط) + حقل غبار إجرائي Canvas 2D وشبكة خطوط معمارية.
 - حدود رفيعة 1px وزوايا شبه حادة (`--r-sm 3px`) — بدون زجاج/blur أو كروت مدوّرة متكررة.
 - **مفيش Custom Cursor** — المؤشر الأصلي فقط.
@@ -40,13 +40,13 @@ description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfoli
 
 - التزم بالتوكنز في `src/styles/tokens.css` — ممنوع HEX/RGBA ملوّن خارج `tokens.css` (مسموح فقط `rgba(0,0,0,…)` للظلال و`#000` في masks).
 - CSS منطقي للـRTL (`margin-inline`, `inset-inline-start`...).
-- الحركة هادية وتخدم التراتب: Reveal خفيف، Ticker مونو، hover صغير، حقل غبار بطيء — وكل الحركات تحترم `prefers-reduced-motion`.
+- الحركة جزء من المعنى: حقل الإشارة التفاعلي، Reveal خفيف، hover صغير، Readout lock — وكل الحركات تحترم `prefers-reduced-motion` (وبتدعم `?motion=reduce`).
 - حالات كاملة: hover / focus-visible / active / empty / pending / wip.
 - Responsive إجباري: 320 · 360 · 375 · 390 · 430 · 768 · 1300+ بصفر overflow أفقي.
 - Accessibility: تباين AA، labels، alt وصفي، skip link، **أهداف لمس ≥ 44×44px** على الموبايل، حد أدنى للنصوص المقروءة (الميكرو-ليبلز المونو ≥ ~10px).
 - العربي افتراضي، الإنجليزي عبر `/en`.
 - كل مشروع له تصميم Case Study مستقل يناسب طبيعته (skyV / Dental / Wedding / Imsakiyah) + `GenericCase` fallback لأي مشروع جديد — كلها بنفس الإشارة القرمزية الواحدة.
-- أقسام الرئيسية بالترتيب: Hero · 01 نبذة · 02 أعمال · 03 خبرات · 04 تواصل + Footer.
+- أقسام الرئيسية بالترتيب: Instrument (الجهاز) · 01 نبذة · 02 أعمال · 03 خبرات · 04 تواصل + Footer.
 
 ## 4. قواعد الكود
 
@@ -58,9 +58,9 @@ description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfoli
 - ممنوع إضافة AI Agent أو Chatbot أو CMS أو Backend للموقع، وممنوع إنشاء نظام رفع/تخزين ملفات أو برامج. إضافة المشاريع عبر OpenCode فقط (`add-project` skill).
 - التلجرام: الرابط الرسمي المتحقق منه `https://t.me/FZA3HA_contact_bot` (`@FZA3HA_contact_bot`) — ممنوع اختراع رابط أو إنشاء بوت جديد.
 - فورم التواصل (`src/sections/Contact.tsx`):
-  - الوضع الأساسي: يرسل مباشرة لـTelegram Bot API ببيانات بوت التواصل في `src/data/telegram.ts` (نص عادي بدون `parse_mode` + honeypot `company` + حدود 80/120/2000).
-  - **تنبيه أمني:** بيانات البوت في `telegram.ts` تُضمَّن في الـbundle العام — مسموحة لبوت التواصل فقط، **وممنوع طباعة التوكن أو نسخه في تقارير/وثائق/محادثة**.
-  - الأفضل أمنيًا: Worker عبر `VITE_TG_ENDPOINT` (التوكن يفضل في السيرفر)، مع overrides اختيارية `VITE_TG_BOT_TOKEN`/`VITE_TG_CHAT_ID`، و`mailto` fallback عند غياب أي إعداد.
+  - يرسل عبر Worker اختياري (`VITE_TG_ENDPOINT`) يحمل توكن التلجرام على السيرفر (نص عادي بدون `parse_mode` + honeypot `company` + حدود 80/120/2000)، أو `mailto` fallback.
+  - **ممنوع أي Token/Secret في `VITE_` أو كود الواجهة أو التقارير.** الـWorker في `infra/telegram-worker/` والتوكن يُضبط بـ`wrangler secret put` فقط.
+  - توكن التواصل القديم كان مكشوفًا في تاريخ Git والحزمة السابقة → لازم Revoke/تدوير من BotFather (بدون طباعة التوكن في المحادثة).
 - `src/lib/projectStyle.ts` يحتوي `projectFrame` فقط (app/browser/phone/dual) — ممنوع إضافة ألوان للمشاريع.
 - ممنوع تعديل `vite.config.ts` base أو مسارات OG/Sitemap بدون تحديث المتصل بهم (`base` في الإنتاج = `/FZA3HA-Portfolio/`).
 - ممنوع إضافة مكتبة جديدة بدون سبب واضح وموافقة ضمنية من الستاك المتفق عليه.

@@ -12,11 +12,11 @@
 | `...\links.json` (قراءة فقط) | روابط السوشيال |
 | `E:\مواقع\1212\public\*` (قراءة فقط) | اللوجو، الأيقونات، صور المشاريع |
 | `E:\مواقع\1212\infra\telegram-worker\README.md` + صفحة t.me الحقيقية | رابط بوت التواصل المتحقق منه |
-| قرارات المستخدم في المحادثة | هوية Night Field، المشاريع المعروضة، استبعاد SHADO، القواعد الثابتة |
+| قرارات المستخدم في المحادثة | هوية Instrument، المشاريع المعروضة، استبعاد SHADO، القواعد الثابتة |
 
 ## 2. توزيع المحتوى على الأقسام
 
-### Hero
+### Instrument (الرئيسية)
 
 - Brand: **FZA3HA**
 - Role: **Software Engineer** (مهندس برمجيات)
@@ -24,8 +24,8 @@
 - Availability: "متاح لمشاريع جديدة"
 - Role tech: "أدوات · أتمتة · ويب"
 - Focus chips: Python · Automation · Web · Bots · Data · CLI
-- Ticker مونو: تجميع `focus` + المهارات (أول 14 عنصر فريد)
-- بلاتة الشعار: `public/logo/emblem.webp` + كابشن "الشعار الرسمي".
+- القراءة الافتراضية: FZA3HA + توقيع المحطات 01–04 + قناة التواصل 00.
+- بلاتة الشعار: `public/logo/emblem.webp` كما هو + كابشن "الشعار الرسمي".
 
 ### About (01)
 
@@ -62,7 +62,7 @@
 - Telegram: `@FZA3HA_contact_bot` → `https://t.me/FZA3HA_contact_bot` (متحقق منه من README الـWorker القديم + صفحة t.me) — كارت قناة بأيقونة `FaTelegram` الرسمية.
 - GitHub: `https://github.com/FZA3HA`
 - Instagram: `https://www.instagram.com/fza_3_ha/`
-- فورم: اسم (مطلوب، حد 80) + إيميل (اختياري، حد 120) + رسالة (مطلوبة، حد 2000) → يرسل لـTelegram Bot API مباشرة ببيانات بوت التواصل في `src/data/telegram.ts` (نص عادي)؛ لو غابت الإعدادات كلها يرجع `mailto`. عند إعداد Worker عبر `VITE_TG_ENDPOINT` يستخدمه بدل الإرسال المباشر.
+- فورم: اسم (مطلوب، حد 80) + إيميل (اختياري، حد 120) + رسالة (مطلوبة، حد 2000) → يرسل عبر Worker اختياري (`VITE_TG_ENDPOINT`) يحمل توكن التلجرام على السيرفر (نص عادي + honeypot)؛ من غير Worker يرجع `mailto`. مفيش أي توكن في الواجهة.
 - LinkedIn / X / YouTube / WhatsApp: بدون روابط مؤكدة → مش معروضة.
 
 ## 3. الحالة الاجتماعية المعروضة
@@ -77,7 +77,7 @@
 ## 4. هوية 2.0
 
 - الاسم والمسمى: FZA3HA / Software Engineer.
-- الهوية البصرية: **Night Field** بإشارة قرمزية واحدة (`docs/BRAND_GUIDELINES.md` · `docs/DESIGN_SYSTEM.md`).
+- الهوية البصرية: **Instrument** بإشارة قرمزية واحدة (`docs/BRAND_GUIDELINES.md` · `docs/DESIGN_SYSTEM.md`).
 - أيقونات البراند الرسمية من `react-icons/fa6` عبر `SocialIcon` + Lucide للوظائف العامة.
 - كل نصوص الواجهة (Nav، Buttons، Labels، Case sections، Pending) في `src/lib/i18n.ts` بلغتين.
 - كل مشروع له صفحة Case Study مستقلة بتصميم يناسب طبيعته (4 تصاميم) + `GenericCase` لأي مشروع جديد.

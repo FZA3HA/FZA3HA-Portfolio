@@ -20,6 +20,17 @@ const strings = {
   'hero.emblemCaption': { ar: 'الشعار الرسمي', en: 'Official emblem' },
   'hero.roleTech': { ar: 'أدوات · أتمتة · ويب', en: 'Tools · Automation · Web' },
 
+  'instrument.stations': { ar: 'محطات الإشارة', en: 'Signal stations' },
+  'instrument.standby': { ar: 'استعداد', en: 'Standby' },
+  'instrument.standbySummary': {
+    ar: 'جهاز الإشارة جاهز. اختر ترددًا من المقياس بالأسفل عشان تضبط المحطة، أو حرّك المؤشر جوه الحقل.',
+    en: 'The signal instrument is ready. Tune a station on the scale below, or move the pointer inside the field.',
+  },
+  'instrument.dialHint': { ar: '1–4 تردد · C تواصل · ESC استعداد', en: '1–4 TUNE · C CONTACT · ESC STANDBY' },
+  'instrument.live': { ar: 'حقل حي', en: 'Live field' },
+  'instrument.tuneOut': { ar: 'خروج من التردد', en: 'Tune out' },
+  'instrument.pointerHint': { ar: 'حرّك المؤشر لضبط الحقل', en: 'Move the pointer to tune the field' },
+
   'about.eyebrow': { ar: 'من أنا', en: 'About me' },
   'about.title': { ar: 'مطوّر بيبني أدوات بتوفّر وقت', en: 'A developer who builds time-saving tools' },
 
@@ -117,6 +128,7 @@ const strings = {
     en: 'FZA3HA — Software Engineer. Python tools, automation, bots and web. See the programs and websites he builds.',
   },
 
+  'intro.enter': { ar: 'ادخل الحقل', en: 'Enter the field' },
   'intro.skip': { ar: 'تخطّي', en: 'Skip' },
 } satisfies Record<string, Localized>;
 

@@ -2,23 +2,18 @@ import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, Send } from 'lucide-react';
 import { FaTelegram } from 'react-icons/fa6';
 import { site } from '../data/site';
-import { telegramBot } from '../data/telegram';
 import { Reveal } from '../components/Reveal';
 import { SocialIcon } from '../components/SocialIcon';
 import { useLang } from '../hooks/useLang';
 
 /**
  * Telegram delivery.
- * Preferred: a serverless proxy (VITE_TG_ENDPOINT) keeps the bot token off the
- * site. Otherwise direct mode calls the Telegram Bot API from the browser using
- * the credentials in `src/data/telegram.ts` (inlined into the public bundle —
- * only for this contact bot). Without any of these, the form falls back to the
- * visitor's mail app.
+ * The form posts to a serverless proxy (VITE_TG_ENDPOINT) that keeps the bot
+ * token server-side. Without a configured proxy it falls back to the
+ * visitor's mail app. No bot credentials ever ship in the public bundle.
  */
 const telegramEndpoint = import.meta.env.VITE_TG_ENDPOINT?.trim() || '';
-const telegramToken = import.meta.env.VITE_TG_BOT_TOKEN?.trim() || telegramBot.token;
-const telegramChatId = import.meta.env.VITE_TG_CHAT_ID?.trim() || telegramBot.chatId;
-const hasTelegram = Boolean(telegramEndpoint || (telegramToken && telegramChatId));
+const hasTelegram = Boolean(telegramEndpoint);
 
 type SendState = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -44,58 +39,8 @@ async function deliverViaProxy(payload: MessagePayload) {
   if (!res.ok || !json || json.ok !== true) throw new Error('proxy failed');
 }
 
-async function deliverDirect(payload: MessagePayload) {
-  const name = payload.name.trim() || '—';
-  const email = payload.email.trim();
-  const text = [
-    '📩 رسالة جديدة من موقع FZA3HA',
-    '',
-    `👤 الاسم: ${name}`,
-    ...(email ? [`✉️ الإيميل: ${email}`] : []),
-    '',
-    payload.message.trim(),
-  ].join('\n');
-
-  // Plain text only (no parse_mode): whatever the visitor types stays inert.
-  const body = {
-    chat_id: telegramChatId,
-    text,
-    disable_web_page_preview: true,
-    ...(email
-      ? {
-          reply_markup: {
-            inline_keyboard: [
-              [
-                {
-                  text: '✉️ رد على الإيميل',
-                  url: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-                    email,
-                  )}&su=${encodeURIComponent(`رد: FZA3HA — ${name}`)}`,
-                },
-              ],
-            ],
-          },
-        }
-      : {}),
-  };
-
-  const res = await fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  const json = await res.json().catch(() => null);
-  if (!json || json.ok !== true) {
-    throw new Error(typeof json?.description === 'string' ? json.description : 'telegram failed');
-  }
-}
-
 async function deliverTelegram(payload: MessagePayload) {
-  if (telegramEndpoint) {
-    await deliverViaProxy(payload);
-    return;
-  }
-  await deliverDirect(payload);
+  await deliverViaProxy(payload);
 }
 
 export function Contact() {
