@@ -1,13 +1,14 @@
 # FZA3HA Portfolio 2.0 — Design System
 
-> الهوية: **Signal Index** (إشارة نحاسية واحدة) · المصدر الفعلي للحقيقة: `src/styles/tokens.css` → `base.css` → `layout.css` → `sections.css` → `pages.css`.
+> الهوية: **Night Field** (إشارة قرمزية واحدة) · المصدر الفعلي للحقيقة: `src/styles/tokens.css` → `base.css` → `layout.css` → `sections.css` → `pages.css`.
 
 ## 1. المبادئ
 
-1. **إشارة واحدة على فحم:** خلفية فحمية دافئة + نص عظمي + **نحاسي واحد** (`--signal`) للإشارة والحركة والترقيم — لكل الموقع وكل الـCase Studies بدون accent لكل مشروع.
-2. **فهرسة صريحة (Indexed):** كل قسم له رقم (01–04)، كل مشروع له رقم في القائمة، وكل Case Study أقسامه مرقّمة — والميتا دايمًا بخط المونو.
-3. **إطارات صلبة (Hard-edged):** حدود 1px بلون عظمي شفاف، إطارات offset نحاسية (slip)، شريط Ticker — بدون زجاج/blur أو كروم فضي.
-4. **صدق المحتوى:** أي حقل ناقص يظهر بلوك `Pending` (dashed) — مش بيتخمّن ولا بيتزيف.
+1. **إشارة على حقل ليلي:** خلفية فحمية داكنة + نص عظمي + قرمزي محروق واحد (`--beacon`) للأرقام والحدود المختارة والأزرار — مش خلفيات.
+2. **هندسة معمارية:** شبكة خطوط عمودية (4 أعمدة موبايل / 12 ديسكتوب)، خط أفق، فريمات مستقيمة، وحدود 1px.
+3. **تحريري ورقمي:** ماستهد ضخم، فهرس مرقّم (01–04 للأقسام، 01–04 للمشاريع، 01–09 لأقسام الـCase)، وميتا كلها Space Mono.
+4. **حدود حادة (Brutalist refined):** زوايا شبه صفر، بدون زجاج/blur، بدون كروت مدوّرة متكررة.
+5. **صدق المحتوى:** أي حقل ناقص يظهر بلوك `Pending` (dashed) — مش بيتخمّن.
 
 ## 2. Tokens (`src/styles/tokens.css`)
 
@@ -15,34 +16,32 @@
 
 | المجموعة | Tokens |
 | --- | --- |
-| الأسطح | `--ink #0f0e0c` · `--ink-2 #161512` · `--ink-3 #1d1b17` · `--ink-4 #2a2721` · `--paper #090806` |
-| النص | `--bone #f2eee3` · `--bone-soft #d8d2c3` · `--muted #ada89b` · `--dim #8b8679` |
-| القنوات | `--ink-rgb 15,14,12` · `--bone-rgb 242,238,227` · `--signal-rgb 211,161,108` · `--signal-deep-rgb 133,86,45` |
-| الحدود | `--line` · `--line-strong` · `--line-soft` (مبنية على `--bone-rgb`) |
+| الأسطح | `--void #070806` · `--ink #0b0c0a` · `--ink-2 #121411` · `--ink-3 #191c17` · `--ink-4 #23271f` · `--paper #050604` |
+| النص | `--chalk #ece8db` · `--chalk-soft #cfcabd` · `--muted #a09b8c` · `--dim #8a8577` |
+| القنوات | `--ink-rgb 11,12,10` · `--chalk-rgb 236,232,219` · `--beacon-rgb 255,92,51` · `--beacon-deep-rgb 166,54,26` |
+| الحدود | `--line` · `--line-strong` · `--line-soft` (من `--chalk-rgb`) |
 | الغسلات | `--wash` · `--wash-strong` |
-| الإشارة (الوحيدة) | `--signal #d3a16c` · `--signal-hover #e2b683` · `--signal-deep #85562d` · `--signal-ink #14110d` · `--signal-soft` · `--signal-faint` · `--signal-line` |
-| دلالي | `--danger #e28f7c` (أخطاء فقط) |
-| شيت ONE DENTAL LAB | `--sheet #f2eee3` · `--sheet-2 #e8e2d6` · `--sheet-3 #faf8f2` · `--sheet-ink #14130f` · `--sheet-text #35322b` · `--sheet-muted #5e594f` · `--sheet-dim #666155` · `--sheet-line` · `--sheet-line-strong` · `--sheet-signal-soft` |
+| الإشارة | `--beacon #ff5c33` · `--beacon-hover #ff7a57` · `--beacon-deep #a6361a` · `--beacon-ink #140a06` · `--beacon-soft` · `--beacon-faint` · `--beacon-line` |
+| دلالي | `--danger #ff7a66` |
+| شيت Dental | `--sheet #16170f` · `--sheet-2 #1d1e15` · `--sheet-3 #101108` · `--sheet-ink #ece8db` · `--sheet-text #cfcabd` · `--sheet-muted #a8a394` · `--sheet-dim #918c7e` · `--sheet-line` · `--sheet-line-strong` · `--sheet-beacon #ff6a44` · `--sheet-beacon-rgb` · `--sheet-beacon-soft` |
 
-- **لا يوجد متغيّر لوني مخصّص لكل مشروع.** `src/lib/projectStyle.ts` يحتوي `projectFrame` فقط.
-- `color-scheme: dark` — Dark mode فقط.
+- `color-scheme: dark` — Dark mode فقط (عدا شيت Dental داخل الـCase).
+- **لا يوجد accent لكل مشروع:** `src/lib/projectStyle.ts` فيه `projectFrame` فقط.
 
 ### Typography
 
 | Token | القيمة |
 | --- | --- |
-| `--font-display` | `'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif` (وعلى `html[lang='ar']`: `'Caveat'` أولًا) |
-| `--font-body` | `'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif` (وعلى `html[lang='ar']`/`[lang='en']`: `'Caveat'` أولًا) |
-| `--font-latin` | `'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, sans-serif` |
-| `--font-mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace` (وعلى `html[lang='ar']`: `'Caveat'` أولًا) |
-| `--leading-display` | 1.34 للعربي (`html[lang='ar']`) · 1.06 للإنجليزي |
-| `--text-xs` … `--text-4xl` | 0.75rem · 0.875rem · 1rem · 1.125rem · `clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem)` · `clamp(1.6rem, 1.25rem + 1.5vw, 2.3rem)` · `clamp(2.05rem, 1.35rem + 3vw, 3.5rem)` · `clamp(2.5rem, 1.4rem + 4.6vw, 5rem)` |
-| `--text-hero` | `clamp(3.5rem, 1.3rem + 11.2vw, 10.2rem)` |
-| عنوان الهيرو (`.hero__title`) | `clamp(3.2rem, 8.6vw, 8.8rem)` — Caveat (خط يد، الأوزان المتاحة 400–700)، تتبع `-0.045em`، سطر 0.88 (مع قواعد موبايل أصغر) |
-| خط الـWedding Case | `Amiri` للعناوين فقط |
+| `--font-display` | `'Syne', 'Reem Kufi', system-ui, sans-serif` |
+| `--font-body` | `'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif` |
+| `--font-mono` | `'Space Mono', ui-monospace, SFMono-Regular, Consolas, monospace` |
+| `--leading-display` | 1.32 للعربي (`html[lang='ar']`) · 1.02 للإنجليزي |
+| `--text-xs` … `--text-4xl` | 0.72 · 0.85 · 1 · 1.15 · `clamp(1.3rem, 1.05rem + 0.9vw, 1.75rem)` · `clamp(1.7rem, 1.2rem + 1.9vw, 2.6rem)` · `clamp(2.2rem, 1.3rem + 3.6vw, 4rem)` · `clamp(2.8rem, 1.2rem + 6vw, 6rem)` |
+| `--text-hero` | `clamp(2.2rem, 11.2vw, 10.4rem)` — عنوان FZA3HA بعرض الحاوية بالكامل |
+| خط الـWedding Case | نفس نظام الموقع (مفيش خط خاص) |
 
-- قياسات فعلية لعنوان الرئيسية على الموبايل: 57.6px @320 · 58.1px @375 · 60.45px @390 · 66.65px @430.
-- الميكرو-ليبلز المونو (أرقام الأقسام، الميتا، عناوين الفريمز المصغّرة) ≥ ~10px.
+- عنوان الهيرو `.hero__title`: Syne 800، تتبع `-0.055em`، سطر 0.88، `white-space: nowrap` مع قياس يضمن عدم الخروج عن الحاوية (تم التحقق من 320 حتى 1496+).
+- العربي في العناوين يرجع لـReem Kufi تلقائيًا.
 
 ### Spacing (4px rhythm)
 
@@ -50,15 +49,15 @@
 
 ### Radius
 
-`--r-xs 3px` · `--r-sm 6px` · `--r-md 10px` · `--r-lg 16px` · `--r-xl 24px` · `--r-full 999px`
+`--r-xs 2px` · `--r-sm 3px` · `--r-md 4px` · `--r-lg 6px` · `--r-xl 10px` · `--r-full 999px`
 
 ### Layout
 
-- `--container: 1240px`
-- `--gutter: clamp(20px, 5vw, 48px)`
-- `--nav-h: 76px`
-- `--section-pad: clamp(72px, 9vw, 128px)`
-- `scroll-padding-top`: `nav-h + 24px` للـanchors.
+- `--container: 1320px`
+- `--gutter: clamp(18px, 4.5vw, 56px)`
+- `--nav-h: 72px`
+- `--section-pad: clamp(80px, 10vw, 150px)`
+- `scroll-padding-top`: `nav-h + 24px`.
 
 ### Motion
 
@@ -66,6 +65,7 @@
 | --- | --- |
 | `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` |
 | `--ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` |
+| `--ease-signal` | `cubic-bezier(0.16, 1, 0.3, 1)` |
 | `--dur-fast` | 160ms |
 | `--dur-mid` | 300ms |
 | `--dur-slow` | 640ms |
@@ -74,92 +74,88 @@
 
 | المكوّن | الملف | ملاحظات |
 | --- | --- | --- |
-| Nav + Mobile menu | `components/Nav.tsx` | ثابت أعلى الصفحة، خلفية `--ink`، روابط مرقّمة 01–04 (نبذة · أعمال · خبرات · تواصل) + زر اللغة + زر منيو 44×44 + قائمة موبايل معتمة بإغلاق Esc |
-| Footer | `components/Footer.tsx` | براند + نبذة + عمود أقسام + عمود تواصل + سوشيال + كلمة FZA3HA الضخمة (CSS `::before` داخل حاوية `aria-hidden`) + Back to Top |
-| Intro | `components/Intro.tsx` | بلاتة اللوجو + `FZA3HA.` + شريط تقدّم + Skip — 2.3s، مرة/جلسة، يتخطى تلقائيًا مع Reduced Motion |
-| Reveal | `components/Reveal.tsx` | Motion fade+rise عند الدخول للـviewport، يحترم Reduced Motion |
-| Background | `components/Background.tsx` | `.bg-canvas` — شبكة/نقاط خفيفة على الحبر |
-| Hero | `sections/Hero.tsx` | حالة التوفر + `FZA3HA.` + الدور + التاجلاين + زرّين + focus chips + بلاتة الشعار الرسمي مع slip نحاسي + شريط Ticker نحاسي |
-| About | `sections/About.tsx` | عنوان + نبذة (3 فقرات) + ledger الحقائق + سوشيال (GitHub · Instagram فقط) |
-| Work | `sections/Work.tsx` | عنوان + عدّاد المشاريع 04 (محسوب تلقائيًا) + قائمة `.project-list` بصفوف مرقّمة |
-| ProjectCard | `components/ProjectCard.tsx` | صف مشروع: رقم + ميتا + عنوان + وصف + تاجات + CTA + فريم مصغّر (`ProjectFrame`) — بدون أي inline accent |
-| ProjectFrame | داخل `ProjectCard.tsx` | 4 أشكال: `app` (نوافذ تطبيق) · `browser` · `phone` · `dual` — حسب `projectFrame()` |
-| Expertise | `sections/Expertise.tsx` | `.stack-board` — صفوف مجموعات (رقم + مجموعة + عناصر) بدون مستويات غير مؤكدة |
-| Contact | `sections/Contact.tsx` | قنوات: إيميل + زر نسخ، كارت تليجرام بأيقونة `FaTelegram`، سوشيال؛ فورم يرسل لـTelegram (مباشر أو عبر `VITE_TG_ENDPOINT`) مع mailto fallback |
-| SocialIcon | `components/SocialIcon.tsx` | أيقونات البراند الرسمية من `react-icons/fa6` + fallback `FaLink` |
-| Pending | `components/Pending.tsx` | بلوك "بيانات لسه محتاجة" dashed بأيقونة ساعة |
-| Seo | `components/Seo.tsx` | Title/Description/OG/Twitter/Canonical لكل صفحة |
-| Home | `pages/Home.tsx` | Hero · About · Work · Expertise · Contact + Footer من الـLayout |
-| ProjectPage | `pages/ProjectPage.tsx` | يختار الـCase View حسب الـslug (وإلا `GenericCase`)، رابط رجوع، Prev/Next، NotFound لو مش موجود — بدون تمرير accent |
-| Case Views | `pages/cases/*` | `SkyvCase` · `DentalCase` · `WeddingCase` · `ImsakiyahCase` · `GenericCase` + `parts.tsx` |
-| NotFound | `pages/NotFound.tsx` | شعار رسمي + كود 404 + رسالة + زر رجوع |
+| Background | `components/Background.tsx` | حقل غبار إجرائي Canvas 2D بعمق (parallax مع scroll والمؤشر)، + شبكة خطوط + grain. يتوقف مع Reduced Motion أو تاب مخفي، وينظّف الـlisteners والـRAF. |
+| Nav + Mobile menu | `components/Nav.tsx` | شريط أدوات علوي: براند + روابط مرقّمة 01–04 + حالة التوفر (ديسكتوب) + زر لغة + زر منيو 44×44. المنيو فول-سكرين مع Esc. |
+| Intro | `components/Intro.tsx` | بلاتة دائرية بحلقة متقطعة وخط إشارة + `FZA3HA.` + شريط تقدم + Meta + Skip — 2.3s، مرة/جلسة، يتخطى مع Reduced Motion. |
+| Reveal | `components/Reveal.tsx` | Motion fade+rise عند الدخول، يحترم Reduced Motion. |
+| Hero | `sections/Hero.tsx` | ماستهد `FZA3HA.` بعرض الصفحة + صف سفلي (دور/تاجلاين/أزرار/focus/scroll) + بلاتة الشعار + Ticker. |
+| About | `sections/About.tsx` | عنوان لاصق (sticky) + نبذة + ledger حقائق + سوشيال. |
+| Work | `sections/Work.tsx` | هيدر بعدّاد 04 + قائمة صفوف كبيرة (plate) لكل مشروع. |
+| ProjectCard | `components/ProjectCard.tsx` | رقم outline ضخم + ميتا + عنوان + وصف + تاجات + CTA + فريم مصغّر. |
+| ProjectFrame | داخل `ProjectCard.tsx` | `app` · `browser` · `phone` · `dual` حسب `projectFrame()`. |
+| Expertise | `sections/Expertise.tsx` | صفوف `NN / مجموعة / عناصر` بفواصل مائلة. |
+| Contact | `sections/Contact.tsx` | إيميل كبير + نسخ، كارت قناة تليجرام، سوشيال، فورم (اسم/إيميل اختياري/رسالة) يرسل لـTelegram أو mailto. |
+| SocialIcon | `components/SocialIcon.tsx` | أيقونات براند `react-icons/fa6` + fallback `FaLink`. |
+| Pending | `components/Pending.tsx` | "بيانات لسه محتاجة" dashed بإشارة قرمزية. |
+| Seo | `components/Seo.tsx` | Title/Description/OG/Twitter/Canonical لكل صفحة. |
+| ProjectPage | `pages/ProjectPage.tsx` | يختار الـCase حسب الـslug، رجوع، Prev/Next، 404. |
+| Case Views | `pages/cases/*` | `SkyvCase` · `DentalCase` · `WeddingCase` · `ImsakiyahCase` · `GenericCase` + `parts.tsx`. |
+| NotFound | `pages/NotFound.tsx` | كود 404 outline + مونوجرام + رسالة + رجوع. |
 
-### تصاميم الـCase Studies (4 تصاميم + fallback — كلها بالنحاسي الواحد)
+### تصاميم الـCase Studies (4 تصاميم + fallback — كلها بالإشارة الواحدة)
 
 | المشروع | الكلاس | الفكرة | الفريم المصغّر |
 | --- | --- | --- | --- |
-| skyV | `.sky` | شيت إصدار/موديول: نافذة `skyV.exe` + بلوكات مرقّمة + rail جانبي للتقنيات/الروابط/الصورة | `app` |
-| ONE DENTAL LABORATORY | `.dental` | شيت عيادة على ورقة عظمية (توكنز `--sheet`) + فهرس جانبي بنقاط ready/pending + 9 مداخل | `browser` |
-| Wedding Invitation | `.wedding` | كارت دعوة مركزي بخط اليد (Caveat/Alexandria) + صورة + فصول وأسباب مرقّمة (بدون gradients/توهجات) | `phone` |
-| FZA3HA Imsakiyah | `.ims` | ليل رمضان بهوية النحاسي: هلال داكن + بطاقتين Full/Lite + قصة + بانل جانبي | `dual` |
+| skyV | `.sky` | شيت إصدار/موديول: نافذة `skyV.exe` + rail للتقنيات/الروابط + بلوكات مرقّمة | `app` |
+| ONE DENTAL LABORATORY | `.dental` | شيت عيادة على سطح داكن مدخّن (`--sheet`) + فهرس ready/pending + مداخل مرقّمة | `browser` |
+| Wedding Invitation | `.wedding` | كارت دعوة بخط العرض + صورة داخل قوس + فصول وأسباب | `phone` |
+| FZA3HA Imsakiyah | `.ims` | هلال داكن + بطاقتين Full/Lite + قصة + بانل | `dual` |
 | أي مشروع جديد | `.generic` | 9 أقسام مرقّمة: نظرة عامة → هدف → مشكلة → حل → مميزات → تقنيات → لقطات → تحديات → روابط | حسب `category` |
 
-> `.case-page--<slug>` لم يعد يضبط أي accent، و`ProjectPage` لا يمرر أي متغيّر لوني.
+## 4. الحالات
 
-## 4. الحالات (States)
-
-- **Hover:** رفع بسيط `translateY(-2/-4px)` + حدود/لون نحاسي.
-- **Focus-visible:** outline 2px بلون `--signal` (`rgb(211,161,108)`) + offset 3px — مقاس فعليًا على `.project-row`.
+- **Hover:** رفع 2–4px + حدود/لون إشارة، أو tilt خفيف للفريم (ديسكتوب فقط).
+- **Focus-visible:** outline 2px `--beacon` + offset 3px.
 - **Active:** بدون تكبير يكسر الـlayout.
-- **Empty / Pending:** بلوك dashed + أيقونة ساعة + عنوان "بيانات لسه محتاجة".
-- **WIP:** شارة "قيد التطوير" بنقطة.
-- **Sending / Sent / Error:** حالات فورم التواصل (`--danger` للخطأ فقط).
-- **Loading:** لا يوجد طلب شبكة لمحتوى الموقع؛ الـIntro هو لحظة الدخول.
+- **Empty / Pending:** بلوك dashed + أيقونة ساعة + عنوان.
+- **WIP:** شارة بنقطة مفرغة.
+- **Sending / Sent / Error:** حالات فورم التواصل (`--danger` للخطأ).
 
 ## 5. RTL / LTR
 
 - CSS منطقي فقط: `margin-inline`, `padding-inline`, `inset-inline-start`, `border-inline`.
-- `document.documentElement.dir` و`lang` بيتغيروا حسب المسار (`/` عربي rtl، `/en` إنجليزي ltr).
+- `dir` و`lang` بيتغيروا حسب المسار (`/` عربي rtl، `/en` إنجليزي ltr).
 - الأسهم بتتعكس (`scale: -1 1`) في RTL.
-- العربي بلا `letter-spacing` (قواعد `html[dir='rtl']` و`html[lang='ar']`).
-- الأرقام اللاتينية والهاندلز بتفضل `dir="ltr"` (`@FZA3HA_contact_bot`، الإيميل، عناوين النوافذ).
-- اختبر الاتجاهين قبل أي تسليم.
+- العربي بلا `letter-spacing`.
+- التيكر والمحتوى اللاتيني بـ`direction: ltr` معزول.
+- الأرقام والهاندلز والإيميل `dir="ltr"`/`unicode-bidi: isolate`.
 
 ## 6. Accessibility
 
-- تباين النص ≥ AA على الخلفية الداكنة (والشيت الفاتح في Dental).
-- Skip link أول عنصر في الصفحة.
-- كل زر أيقونة له `aria-label`، والزخارف `aria-hidden="true"`، والصور لها alt وصفي.
-- أيقونات السوشيال الرسمية `aria-hidden="true"` + `focusable="false"` لأنها مرافقة لنص ظاهر.
-- رابط البراند في الـNav بدون `aria-label` مخالف (الاسم الظاهر = الاسم الموصول) وكلمة الفوتر الضخمة تُرسم بـCSS داخل حاوية `aria-hidden`.
-- المنيو: `aria-expanded` + إغلاق بـEsc + إعادة التركيز.
-- الفورم: labels حقيقية، `required` للاسم والرسالة، `aria-live` لحالة النسخ/الإرسال، honeypot `company` مخفي عن قارئ الشاشة.
-- **أهداف اللمس ≥ 44×44px:** `.menu-btn 44×44` · `.lang-toggle` ارتفاع 44 · `.to-top 107×44` · `.project-back 97×44` · `.contact__email` و`.copy-btn` ارتفاع 44 · `.social-btn` 44 · روابط الفوتر 44×44 على الأقل · حقول الفورم 50px.
-- **أصغر خط:** لا يوجد نص < 9.5px على الموبايل (أصغر عنصر ≈ 10.2px في عناوين الفريمز المصغّرة).
-- `prefers-reduced-motion` بيوقف كل الحركة (Ticker/Reveal/Intro).
-- المؤشر الأصلي ظاهر دائمًا (لا Custom Cursor).
-- Lighthouse Accessibility/Best Practices/SEO = 100 على الرئيسية AR/EN وصفحة Case.
+- تباين AA في كل بيئة داكنة (أدنى قيمة نصية على الشيت المدخّن `--sheet-muted` على `--sheet-2` = 6.67:1؛ `--sheet-dim` = 5.01:1).
+- Skip link أول عنصر.
+- كل زر أيقونة له `aria-label`، الزخارف `aria-hidden`، الصور alt وصفي.
+- المنيو: `aria-expanded` + Esc.
+- الفورم: labels، `required`، `aria-live`، honeypot مخفي.
+- أهداف اللمس ≥ 44×44px (المنيو، اللغة، الإيميل، النسخ، السوشيال، الفوتر، حقول الفورم).
+- لا نص < 9.5px على الموبايل.
+- Reduced Motion يوقف كل الحركة والحقل.
+- المؤشر الأصلي فقط (لا Custom Cursor).
+- Lighthouse Accessibility/Best Practices/SEO = 100 على الرئيسية AR/EN والـCases.
 
-## 7. Responsive (نقاط الكسر الفعلية)
+## 7. Responsive (نقاط الكسر)
 
 | Breakpoint | التغيير |
 | --- | --- |
-| ≤ 1020px | Hero عمود واحد (الشعار تحت النص)، About والـExpertise head والـContact عمود واحد |
-| ≤ 980px | Case pages: sky/ims story عمود واحد، hero columns تتحول لعمود |
-| ≤ 920px | روابط الـNav تختفي → زر المنيو والـmobile menu، Footer عمودين |
-| ≤ 860px | صفوف المشاريع: الرقم + المحتوى عمود، الفريم تحت المحتوى، عدّاد المشاريع يختفي، dental sheet عمود واحد، project-nav عمود واحد |
-| ≤ 680px | شبكات المميزات/الصور/الـbuilds عمود واحد |
-| ≤ 600px | Footer عمود واحد، إخفاء `.brand__sub` |
-| ≤ 560px | Hero أصغر، أزرار بعرض كامل، ticker أصغر |
-| ≤ 480px | عناوين الـCase Studies أصغر، dental sheet بعرض العمود |
+| ≤ 1100px | إخفاء حالة التوفر في الـNav |
+| ≤ 1020px | الهيرو صف واحد (نص ثم شعار)، About/Contact/Expertise عمود واحد، عنوان About يتوقف عن الـsticky |
+| ≤ 980px | الـCase heroes تتحول لعمود واحد |
+| ≤ 920px | روابط الـNav تختفي → منيو، 48px عنوان الهيرو → عمود واحد، Footer عمودين |
+| ≤ 860px | صفوف المشاريع: رقم + محتوى، الفريم تحت النص، العدّاد يختفي، نوافذ dual تتكدس، dental sheet عمود واحد |
+| ≤ 680px | شبكات المميزات/الصور/البناءات عمود واحد |
+| ≤ 600px | Footer عمود واحد، براند مصغّر، زرار اللغة أيقونة فقط |
+| ≤ 560px | بلاتة الهيرو أصغر، أزرار بعرض كامل، تيكر أصغر |
+| ≤ 480px | عناوين الـCase أصغر (Dental ≤ 2.2rem) |
 
-**نتائج قياس فعلية للموبايل (iframe بعرض 320/360/375/390/430):** صفر overflow أفقي وصفر عناصر متجاوزة على الرئيسية AR/EN، الـ4 Case Studies، و404. الأعمدة: dental sheet 270px @320 و325px @375.
+**نتائج القياس الفعلية (iframe بعرض 320/360/375/390/430):** صفر overflow وصفر عناصر متجاوزة لكل المسارات، أهداف اللمس سليمة، مفيش نص < 9.5px.
 
 ## 8. Motion
 
-- Hero: دخول متدرّج (fade + rise 18px، 0.7s، تأخير 40–340ms للعناصر).
-- Reveal: `opacity 0→1` + `y 18→0`، مدة 0.6s، مرة واحدة.
-- Ticker: تحريك مستمر ببطء (يوقف مع Reduced Motion).
-- Hover: 160–300ms.
+- Hero: دخول متدرّج (fade + rise، 0.7s).
+- Reveal: `opacity 0→1` + `y 18→0`، 0.6s، مرة واحدة.
+- Ticker: 46s مستمر (يتوقف مع Reduced Motion أو hover).
+- حلقة الشعار: orbit 40s.
+- خط الـscroll: نبض رأسي 2.4s.
 - Intro: 2.3s + خروج 450ms.
-- المبدأ: الحركة تخدم التراتب والقراءة، مش العكس. أي حركة 2D/3D خفيفة تفضل ضمن CSS/transform بدون مكتبات تقيلة.
+- Hover: 160–300ms.
+- المبدأ: الحركة تخدم التراتب، ومفيش أي مكتبة 3D ثقيلة — العمق عبر Canvas 2D + CSS transforms.

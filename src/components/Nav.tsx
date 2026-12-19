@@ -79,6 +79,10 @@ export function Nav() {
           </nav>
 
           <div className="nav-actions">
+            <span className="nav-status" aria-hidden="true">
+              <span className="nav-status__dot" />
+              {pick(site.availability)}
+            </span>
             <button
               type="button"
               className="lang-toggle"
@@ -86,7 +90,7 @@ export function Nav() {
               aria-label={`${t('lang.switchLabel')} — ${t('lang.switch')}`}
             >
               <Languages aria-hidden="true" />
-              {t('lang.switch')}
+              <span className="lang-toggle__label">{t('lang.switch')}</span>
             </button>
             <button
               type="button"

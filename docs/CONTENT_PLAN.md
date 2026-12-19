@@ -12,7 +12,7 @@
 | `...\links.json` (قراءة فقط) | روابط السوشيال |
 | `E:\مواقع\1212\public\*` (قراءة فقط) | اللوجو، الأيقونات، صور المشاريع |
 | `E:\مواقع\1212\infra\telegram-worker\README.md` + صفحة t.me الحقيقية | رابط بوت التواصل المتحقق منه |
-| قرارات المستخدم في المحادثة | هوية Signal Index، المشاريع المعروضة، استبعاد SHADO، القواعد الثابتة |
+| قرارات المستخدم في المحادثة | هوية Night Field، المشاريع المعروضة، استبعاد SHADO، القواعد الثابتة |
 
 ## 2. توزيع المحتوى على الأقسام
 
@@ -24,7 +24,7 @@
 - Availability: "متاح لمشاريع جديدة"
 - Role tech: "أدوات · أتمتة · ويب"
 - Focus chips: Python · Automation · Web · Bots · Data · CLI
-- Ticker نحاسي: تجميع `focus` + المهارات (أول 14 عنصر فريد)
+- Ticker مونو: تجميع `focus` + المهارات (أول 14 عنصر فريد)
 - بلاتة الشعار: `public/logo/emblem.webp` + كابشن "الشعار الرسمي".
 
 ### About (01)
@@ -43,7 +43,7 @@
 | 03 | Wedding Invitation | `wedding-invitation` | Interactive Website | 2027 | live | `phone` | overview/goal/problem/solution/features/tech/link | Challenges · صور إضافية |
 | 04 | FZA3HA Imsakiyah | `imsakiyah` | Web Application | 2026 | live | `dual` | Full + Lite كنسختين، problem/goal/solution/overview/features/tech/links + صورتين | Challenges · صور أوضح |
 
-- كل المشاريع بنفس الإشارة النحاسية الواحدة — التمييز بالتايبوغرافي/التكوين/الفريم فقط.
+- كل المشاريع بنفس الإشارة القرمزية الواحدة — التمييز بالتايبوغرافي/التكوين/الفريم فقط.
 - **SHADO** مستبعد تمامًا بطلب صاحب المشروع ومش ضمن القائمة ولا البيانات.
 
 ### Expertise (03)
@@ -77,7 +77,7 @@
 ## 4. هوية 2.0
 
 - الاسم والمسمى: FZA3HA / Software Engineer.
-- الهوية البصرية: **Signal Index** بإشارة نحاسية واحدة (`docs/BRAND_GUIDELINES.md` · `docs/DESIGN_SYSTEM.md`).
+- الهوية البصرية: **Night Field** بإشارة قرمزية واحدة (`docs/BRAND_GUIDELINES.md` · `docs/DESIGN_SYSTEM.md`).
 - أيقونات البراند الرسمية من `react-icons/fa6` عبر `SocialIcon` + Lucide للوظائف العامة.
 - كل نصوص الواجهة (Nav، Buttons، Labels، Case sections، Pending) في `src/lib/i18n.ts` بلغتين.
 - كل مشروع له صفحة Case Study مستقلة بتصميم يناسب طبيعته (4 تصاميم) + `GenericCase` لأي مشروع جديد.

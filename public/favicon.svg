@@ -7,8 +7,8 @@
       <stop offset="1" stop-color="#7e8994" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="15" fill="#0f0e0c" />
-  <circle cx="32" cy="32" r="25.5" fill="none" stroke="#2a2721" stroke-width="1.5" />
+  <rect width="64" height="64" rx="15" fill="#0b0c0a" />
+  <circle cx="32" cy="32" r="25.5" fill="none" stroke="#23271f" stroke-width="1.5" />
   <path d="M18 43 22 24l10 9 10-9 4 19" fill="none" stroke="url(#silver)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" />
   <path d="M20 47h24" stroke="url(#silver)" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
 </svg>

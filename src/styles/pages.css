@@ -40,7 +40,7 @@ html[dir='rtl'] .project-back svg {
   scale: -1 1;
 }
 .project-back:hover {
-  color: var(--signal);
+  color: var(--beacon);
   gap: 12px;
 }
 
@@ -60,7 +60,7 @@ html[dir='rtl'] .case-kicker {
   letter-spacing: 0.02em;
 }
 .case-kicker > span:first-child {
-  color: var(--signal);
+  color: var(--beacon);
 }
 
 .case-actions {
@@ -70,19 +70,19 @@ html[dir='rtl'] .case-kicker {
   margin-block-start: 24px;
 }
 .case-page .btn--primary {
-  background: var(--signal);
-  color: var(--signal-ink);
+  background: var(--beacon);
+  color: var(--beacon-ink);
 }
 .case-page .btn--primary:hover {
-  background: var(--signal-hover);
+  background: var(--beacon-hover);
 }
 .case-page .btn--ghost:hover {
-  border-color: var(--signal);
-  color: var(--signal);
-  background: var(--signal-faint);
+  border-color: var(--beacon);
+  color: var(--beacon);
+  background: var(--beacon-faint);
 }
 .case-page .pending > svg {
-  color: var(--signal);
+  color: var(--beacon);
 }
 
 .case-tags {
@@ -103,7 +103,7 @@ html[dir='rtl'] .case-kicker {
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: var(--bone);
+  color: var(--chalk);
 }
 html[lang='ar'] .case-block__head h2 {
   line-height: 1.5;
@@ -126,7 +126,7 @@ html[lang='ar'] .case-block__head h2 {
   border-radius: var(--r-sm);
   font-size: 0.9rem;
   font-weight: 500;
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
   transition:
     border-color var(--dur-fast) ease,
     color var(--dur-fast) ease,
@@ -144,9 +144,9 @@ html[lang='ar'] .case-block__head h2 {
   opacity: 0.55;
 }
 .case-links a:hover {
-  border-color: var(--signal-line);
-  color: var(--signal);
-  background: var(--signal-faint);
+  border-color: var(--beacon-line);
+  color: var(--beacon);
+  background: var(--beacon-faint);
 }
 
 /* ---------- prev / next ---------- */
@@ -172,7 +172,7 @@ html[lang='ar'] .case-block__head h2 {
     transform var(--dur-fast) var(--ease-out);
 }
 .project-nav__link:hover {
-  border-color: var(--signal-line);
+  border-color: var(--beacon-line);
   background: var(--ink-3);
   transform: translateY(-2px);
 }
@@ -197,7 +197,7 @@ html[dir='rtl'] .project-nav__label {
 .project-nav__label svg {
   width: 14px;
   height: 14px;
-  color: var(--signal);
+  color: var(--beacon);
 }
 html[dir='rtl'] .project-nav__label svg {
   scale: -1 1;
@@ -207,7 +207,7 @@ html[dir='rtl'] .project-nav__label svg {
   font-size: clamp(1.15rem, 2vw, 1.55rem);
   font-weight: 700;
   line-height: 1.3;
-  color: var(--bone);
+  color: var(--chalk);
 }
 .project-nav__kind {
   font-family: var(--font-mono);
@@ -238,10 +238,10 @@ html[dir='rtl'] .project-nav__label svg {
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: var(--bone);
+  color: var(--chalk);
 }
 .sky-hero__title span {
-  color: var(--signal);
+  color: var(--beacon);
   animation: skyBlink 1.2s steps(2, start) infinite;
 }
 @keyframes skyBlink {
@@ -269,7 +269,7 @@ html[dir='rtl'] .project-nav__label svg {
   background: var(--ink-2);
   box-shadow:
     0 30px 60px -30px rgba(0, 0, 0, 0.9),
-    14px 14px 0 -1px rgba(var(--signal-rgb), 0.32);
+    14px 14px 0 -1px rgba(var(--beacon-rgb), 0.32);
   transform: rotate(0.8deg);
 }
 html[dir='rtl'] .sky-window {
@@ -293,15 +293,15 @@ html[dir='rtl'] .sky-window {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: rgba(var(--bone-rgb), 0.22);
+  background: rgba(var(--chalk-rgb), 0.22);
 }
 .sky-window__dots i:first-child {
-  background: var(--signal);
+  background: var(--beacon);
 }
 .sky-window__title {
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
   direction: ltr;
 }
 .sky-window__tag {
@@ -348,7 +348,7 @@ html[dir='rtl'] .sky-window {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--signal);
+  background: var(--beacon);
 }
 
 .sky-layout {
@@ -381,7 +381,7 @@ html[dir='rtl'] .sky-window {
   line-height: 1.9;
 }
 .sky-prose p:first-child {
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
 }
 .sky-callout {
   display: grid;
@@ -390,7 +390,7 @@ html[dir='rtl'] .sky-window {
   margin-block-start: 20px;
   padding: 18px 20px;
   border: 1px solid var(--line);
-  border-inline-start: 3px solid var(--signal);
+  border-inline-start: 3px solid var(--beacon);
   border-radius: var(--r-md);
   background: var(--ink-2);
 }
@@ -398,7 +398,7 @@ html[dir='rtl'] .sky-window {
   margin-block-end: 0;
 }
 .sky-callout p {
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
   line-height: 1.85;
 }
 .sky-checks {
@@ -414,7 +414,7 @@ html[dir='rtl'] .sky-window {
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   background: var(--ink-2);
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -425,8 +425,8 @@ html[dir='rtl'] .sky-window {
   height: 26px;
   flex: none;
   border-radius: 6px;
-  background: var(--signal);
-  color: var(--signal-ink);
+  background: var(--beacon);
+  color: var(--beacon-ink);
 }
 .sky-checks__box svg {
   width: 15px;
@@ -450,7 +450,7 @@ html[dir='rtl'] .sky-window {
 }
 .sky-card .micro-label {
   margin-block-end: 0;
-  color: var(--signal);
+  color: var(--beacon);
 }
 .sky-specs {
   display: grid;
@@ -469,13 +469,13 @@ html[dir='rtl'] .sky-window {
 .sky-specs li span {
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  color: var(--signal);
+  color: var(--beacon);
 }
 .sky-specs li strong {
   font-family: var(--font-mono);
   font-size: 0.84rem;
   font-weight: 500;
-  color: var(--bone);
+  color: var(--chalk);
 }
 .sky-mini {
   display: grid;
@@ -511,12 +511,12 @@ html[dir='rtl'] .sky-window {
   aspect-ratio: 8 / 5;
   margin-block-end: 6px;
   overflow: hidden;
-  border: 1px solid var(--signal-line);
+  border: 1px solid var(--beacon-line);
   border-radius: 16px;
   background: var(--paper);
   box-shadow:
     0 18px 40px -22px rgba(0, 0, 0, 0.9),
-    8px 8px 0 -1px rgba(var(--signal-rgb), 0.3);
+    8px 8px 0 -1px rgba(var(--beacon-rgb), 0.3);
 }
 .dental-hero__logo img {
   width: 100%;
@@ -530,7 +530,7 @@ html[dir='rtl'] .sky-window {
   line-height: 1.02;
   letter-spacing: -0.035em;
   text-transform: uppercase;
-  color: var(--bone);
+  color: var(--chalk);
   text-wrap: balance;
 }
 html[lang='ar'] .dental-hero__title {
@@ -619,12 +619,12 @@ html[dir='rtl'] .dental-sheet__title {
   border-radius: 50%;
 }
 .dental-index a[data-state='ready'] i {
-  border-color: var(--signal-deep);
-  background: var(--signal-deep);
+  border-color: var(--sheet-beacon);
+  background: var(--sheet-beacon);
 }
 .dental-index a:hover {
   background: rgba(var(--ink-rgb), 0.06);
-  color: var(--signal-deep);
+  color: var(--sheet-beacon);
 }
 .dental-sheet__tags {
   display: flex;
@@ -660,7 +660,7 @@ html[dir='rtl'] .dental-sheet__title {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  color: var(--signal-deep);
+  color: var(--sheet-beacon);
 }
 .dental-entry__head h2 {
   font-family: var(--font-display);
@@ -693,7 +693,7 @@ html[lang='ar'] .dental-entry__head h2 {
   color: var(--sheet-muted);
 }
 .dental-entry .pending > svg {
-  color: var(--signal-deep);
+  color: var(--sheet-beacon);
 }
 .dental-entry .pending__title {
   color: var(--sheet-ink);
@@ -707,13 +707,13 @@ html[lang='ar'] .dental-entry__head h2 {
   color: var(--sheet-ink);
 }
 .dental-entry .case-links a:hover {
-  border-color: var(--signal-deep);
-  color: var(--signal-deep);
+  border-color: var(--sheet-beacon);
+  color: var(--sheet-beacon);
   background: var(--sheet-signal-soft);
 }
 .dental-entry .case-tags .tag {
-  border-color: rgba(var(--signal-deep-rgb), 0.45);
-  color: var(--signal-deep);
+  border-color: rgba(var(--sheet-beacon-rgb), 0.45);
+  color: var(--sheet-beacon);
   background: var(--sheet-signal-soft);
 }
 .dental-features {
@@ -734,7 +734,7 @@ html[lang='ar'] .dental-entry__head h2 {
   width: 10px;
   height: 10px;
   border-radius: 3px;
-  background: var(--signal-deep);
+  background: var(--sheet-beacon);
 }
 .dental-browser {
   overflow: hidden;
@@ -760,15 +760,15 @@ html[lang='ar'] .dental-entry__head h2 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(var(--bone-rgb), 0.28);
+  background: rgba(var(--chalk-rgb), 0.28);
 }
 .dental-browser__dots i:first-child {
-  background: var(--signal);
+  background: var(--beacon);
 }
 .dental-browser__url {
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  color: rgba(var(--bone-rgb), 0.72);
+  color: rgba(var(--chalk-rgb), 0.72);
   direction: ltr;
 }
 .dental-browser__shot {
@@ -800,17 +800,17 @@ html[lang='ar'] .dental-entry__head h2 {
   max-width: 860px;
   margin: clamp(16px, 3vw, 32px) auto 0;
   padding: clamp(36px, 5.5vw, 68px) clamp(22px, 5vw, 64px);
-  border: 1px solid var(--signal-line);
+  border: 1px solid var(--beacon-line);
   border-radius: 28px;
   background: var(--ink-2);
   box-shadow:
     0 40px 80px -46px rgba(0, 0, 0, 0.9),
     inset 0 0 0 6px var(--ink-2),
-    inset 0 0 0 7px var(--signal-line);
+    inset 0 0 0 7px var(--beacon-line);
   text-align: center;
 }
 .wedding-card__orn {
-  color: var(--signal);
+  color: var(--beacon);
   font-size: 1rem;
 }
 .wedding-card__title {
@@ -820,7 +820,7 @@ html[lang='ar'] .dental-entry__head h2 {
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -0.01em;
-  color: var(--bone);
+  color: var(--chalk);
   text-wrap: balance;
 }
 html[lang='ar'] .wedding-card__title {
@@ -832,7 +832,7 @@ html[lang='ar'] .wedding-card__title {
   align-items: center;
   gap: 12px;
   width: min(260px, 64%);
-  color: var(--signal);
+  color: var(--beacon);
   font-size: 0.66rem;
 }
 .wedding-card__rule::before,
@@ -840,7 +840,7 @@ html[lang='ar'] .wedding-card__title {
   content: '';
   flex: 1;
   height: 1px;
-  background: rgba(var(--signal-rgb), 0.5);
+  background: rgba(var(--beacon-rgb), 0.5);
 }
 .wedding-card__summary {
   max-width: 48ch;
@@ -852,7 +852,7 @@ html[lang='ar'] .wedding-card__title {
   justify-content: center;
 }
 .wedding-card__tags .tag {
-  border-color: var(--signal-line);
+  border-color: var(--beacon-line);
 }
 .wedding-card__actions {
   justify-content: center;
@@ -879,7 +879,7 @@ html[lang='ar'] .wedding-card__title {
   aspect-ratio: 4 / 5;
   padding: 10px;
   overflow: hidden;
-  border: 1px solid var(--signal-line);
+  border: 1px solid var(--beacon-line);
   border-radius: 999px 999px 20px 20px;
   background: var(--ink-2);
   box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.9);
@@ -924,7 +924,7 @@ html[lang='ar'] .wedding-card__title {
   font-size: clamp(1.55rem, 2.3vw, 2.05rem);
   font-weight: 700;
   line-height: 1.25;
-  color: var(--bone);
+  color: var(--chalk);
 }
 html[lang='ar'] .wedding-chapter h2,
 html[lang='ar'] .wedding-features h2,
@@ -937,14 +937,14 @@ html[lang='ar'] .wedding-side h2 {
   line-height: 1.95;
 }
 .wedding-chapter p:first-of-type {
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
   font-size: 1.04rem;
 }
 .wedding-chapter .pending,
 .wedding-features .pending,
 .wedding-side .pending {
-  border-color: var(--signal-line);
-  background: var(--signal-faint);
+  border-color: var(--beacon-line);
+  background: var(--beacon-faint);
 }
 
 .wedding-lower {
@@ -975,7 +975,7 @@ html[lang='ar'] .wedding-side h2 {
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--ink-2);
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -983,7 +983,7 @@ html[lang='ar'] .wedding-side h2 {
   flex: none;
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  color: var(--signal);
+  color: var(--beacon);
 }
 .wedding-side {
   display: grid;
@@ -1021,7 +1021,7 @@ html[lang='ar'] .wedding-side h2 {
   font-weight: 800;
   line-height: 1.02;
   letter-spacing: -0.04em;
-  color: var(--bone);
+  color: var(--chalk);
   text-wrap: balance;
 }
 html[lang='ar'] .ims-hero__title {
@@ -1049,14 +1049,14 @@ html[lang='ar'] .ims-hero__title {
 .ims-arch-outline {
   position: absolute;
   inset: 6% 8% 4%;
-  border: 1px solid var(--signal-line);
+  border: 1px solid var(--beacon-line);
   border-radius: 999px 999px 20px 20px;
 }
 .ims-arch-outline::before {
   content: '';
   position: absolute;
   inset: 12px;
-  border: 1px dashed rgba(var(--signal-rgb), 0.25);
+  border: 1px dashed rgba(var(--beacon-rgb), 0.25);
   border-radius: inherit;
 }
 .ims-crescent {
@@ -1065,7 +1065,7 @@ html[lang='ar'] .ims-hero__title {
   aspect-ratio: 1;
   overflow: hidden;
   border-radius: 50%;
-  background: var(--signal);
+  background: var(--beacon);
 }
 .ims-crescent::after {
   content: '';
@@ -1080,7 +1080,7 @@ html[lang='ar'] .ims-hero__title {
   inset-inline-end: 18%;
   width: 34px;
   height: 34px;
-  color: var(--signal);
+  color: var(--beacon);
 }
 
 .ims-builds-wrap {
@@ -1104,7 +1104,7 @@ html[lang='ar'] .ims-hero__title {
 }
 .ims-build:hover {
   transform: translateY(-3px);
-  border-color: var(--signal-line);
+  border-color: var(--beacon-line);
 }
 .ims-build__arch {
   aspect-ratio: 16 / 10;
@@ -1125,7 +1125,7 @@ html[lang='ar'] .ims-hero__title {
   padding: 16px 18px;
 }
 .ims-build__body .case-kicker {
-  color: var(--signal);
+  color: var(--beacon);
 }
 .ims-build__body h2 {
   flex: 1 1 auto;
@@ -1133,7 +1133,7 @@ html[lang='ar'] .ims-hero__title {
   font-size: clamp(1.1rem, 1.7vw, 1.4rem);
   font-weight: 700;
   line-height: 1.4;
-  color: var(--bone);
+  color: var(--chalk);
 }
 .ims-build__body a {
   display: inline-flex;
@@ -1141,11 +1141,11 @@ html[lang='ar'] .ims-hero__title {
   gap: 7px;
   min-height: 44px;
   padding-inline: 14px;
-  border: 1px solid var(--signal-line);
+  border: 1px solid var(--beacon-line);
   border-radius: var(--r-full);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--signal);
+  color: var(--beacon);
   transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 .ims-build__body a svg {
@@ -1153,8 +1153,8 @@ html[lang='ar'] .ims-hero__title {
   height: 14px;
 }
 .ims-build__body a:hover {
-  background: var(--signal);
-  color: var(--signal-ink);
+  background: var(--beacon);
+  color: var(--beacon-ink);
 }
 
 .ims-story {
@@ -1182,7 +1182,7 @@ html[lang='ar'] .ims-hero__title {
   line-height: 1.95;
 }
 .ims-block > p:first-of-type {
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
 }
 .ims-block > p + p {
   margin-block-start: 12px;
@@ -1200,7 +1200,7 @@ html[lang='ar'] .ims-hero__title {
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--ink-2);
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
   font-size: 0.94rem;
   line-height: 1.55;
 }
@@ -1208,7 +1208,7 @@ html[lang='ar'] .ims-hero__title {
   width: 15px;
   height: 15px;
   flex: none;
-  color: var(--signal);
+  color: var(--beacon);
 }
 .ims-aside {
   position: sticky;
@@ -1226,7 +1226,7 @@ html[lang='ar'] .ims-hero__title {
 }
 .ims-panel .micro-label {
   margin-block-end: 0;
-  color: var(--signal);
+  color: var(--beacon);
 }
 
 /* ============================================================
@@ -1245,7 +1245,7 @@ html[lang='ar'] .ims-hero__title {
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.035em;
-  color: var(--bone);
+  color: var(--chalk);
 }
 html[lang='ar'] .generic-hero h1 {
   line-height: 1.3;
@@ -1293,7 +1293,7 @@ html[lang='ar'] .generic-hero h1 {
   line-height: 1.9;
 }
 .generic-block__body > p:first-child {
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
 }
 .generic-list {
   display: grid;
@@ -1302,7 +1302,7 @@ html[lang='ar'] .generic-hero h1 {
 .generic-list li {
   position: relative;
   padding-inline-start: 22px;
-  color: var(--bone-soft);
+  color: var(--chalk-soft);
   line-height: 1.75;
 }
 .generic-list li::before {
@@ -1312,7 +1312,7 @@ html[lang='ar'] .generic-hero h1 {
   inset-inline-start: 0;
   width: 12px;
   height: 1px;
-  background: var(--signal);
+  background: var(--beacon);
 }
 .generic-shots {
   display: grid;
@@ -1363,7 +1363,7 @@ html[lang='ar'] .generic-hero h1 {
   border: 1px solid var(--line-strong);
   border-radius: var(--r-lg);
   background: var(--paper);
-  box-shadow: 10px 10px 0 -1px var(--signal);
+  box-shadow: 10px 10px 0 -1px var(--beacon);
 }
 .notfound__mark img {
   width: 100%;
@@ -1376,14 +1376,14 @@ html[lang='ar'] .generic-hero h1 {
   font-weight: 800;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: var(--signal);
+  color: var(--beacon);
 }
 .notfound h1 {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 2.6vw, 2.1rem);
   font-weight: 700;
   line-height: 1.4;
-  color: var(--bone);
+  color: var(--chalk);
 }
 .notfound p {
   max-width: 40ch;
@@ -1500,5 +1500,193 @@ html[lang='ar'] .generic-hero h1 {
   .sky-block,
   .ims-block {
     padding-block: 24px;
+  }
+}
+
+/* ============================================================
+   NIGHT FIELD — identity overrides for the case pages
+   One ember signal, chalk on ink, cut corners, mono technical layer.
+   ============================================================ */
+
+.case-page {
+  padding-block-start: calc(var(--nav-h) + clamp(24px, 4vw, 48px));
+}
+.project-back {
+  color: var(--chalk-soft);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+html[dir='rtl'] .project-back {
+  letter-spacing: 0.03em;
+}
+.project-back:hover {
+  color: var(--beacon);
+}
+.case-kicker {
+  color: var(--dim);
+  letter-spacing: 0.16em;
+}
+.case-kicker > span:first-child {
+  color: var(--beacon);
+  font-weight: 700;
+}
+.case-block__head h2 {
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+html[lang='ar'] .case-block__head h2 {
+  text-transform: none;
+}
+.case-links a {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+.case-tags .tag {
+  border-radius: 0;
+}
+
+/* prev / next as an editorial rail, not cards */
+.project-nav {
+  gap: 0;
+  border-block-start: 1px solid var(--line-strong);
+}
+.project-nav__link {
+  border: 0;
+  border-inline-end: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  padding: clamp(20px, 3vw, 32px) 0;
+}
+.project-nav__link:last-child {
+  border-inline-end: 0;
+}
+.project-nav__link--prev {
+  padding-inline-end: clamp(16px, 3vw, 32px);
+}
+.project-nav__link--next {
+  padding-inline-start: clamp(16px, 3vw, 32px);
+}
+.project-nav__link:hover {
+  background: transparent;
+  transform: none;
+}
+.project-nav__link:hover .project-nav__name {
+  color: var(--beacon);
+}
+.project-nav__name {
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  transition: color var(--dur-fast) ease;
+}
+
+/* technical dots become cut marks */
+.sky-window__dots i,
+.dental-browser__dots i {
+  border-radius: 0;
+}
+
+/* windows and cards: cut, not rounded */
+.sky-window,
+.sky-card,
+.sky-callout,
+.sky-checks__box,
+.sky-mini,
+.ims-panel,
+.ims-block,
+.wedding-side__block,
+.generic-cover,
+.generic-block {
+  border-radius: 0;
+}
+.dental-browser {
+  border-radius: 0;
+}
+.wedding-card {
+  border-radius: var(--r-md);
+}
+.ims-build {
+  border-radius: 2px 2px 0 0;
+}
+
+/* case mastheads */
+.sky-hero__title,
+.dental-hero__title,
+.ims-hero__title,
+.wedding-card__title,
+.generic-hero h1 {
+  letter-spacing: -0.03em;
+}
+html[lang='ar'] .sky-hero__title,
+html[lang='ar'] .dental-hero__title,
+html[lang='ar'] .ims-hero__title,
+html[lang='ar'] .wedding-card__title,
+html[lang='ar'] .generic-hero h1 {
+  letter-spacing: 0;
+}
+.sky-hero__title,
+.ims-hero__title {
+  text-transform: uppercase;
+}
+
+/* the dental sheet keeps its paper, aligned to the new ink */
+.dental-sheet {
+  border-radius: 0;
+  border: 1px solid var(--sheet-line-strong);
+}
+.dental-entry .case-links a {
+  border-color: var(--sheet-line);
+}
+
+/* 404 */
+.notfound__code {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--beacon);
+}
+.sky-hero__title span {
+  display: inline-block;
+  width: 0.32em;
+  height: 0.07em;
+  margin-inline-start: 0.08em;
+  background: var(--beacon);
+  color: transparent;
+  overflow: hidden;
+  vertical-align: 0.08em;
+}
+@media (max-width: 480px) {
+  .dental-hero__title {
+    font-size: clamp(1.35rem, 7.4vw, 2.2rem);
+  }
+}
+
+/* ============================================================
+   DARK-FIRST TONAL ENVIRONMENTS
+   Every case stays dark; each one shifts the surface family to a
+   different sophisticated dark (navy, smoked olive, burgundy, emerald)
+   while sharing the same chalk type and ember signal.
+   ============================================================ */
+.case-page--skyv {
+  --ink-2: #0f1418;
+  --ink-3: #141b20;
+  --ink-4: #1d262d;
+}
+.case-page--one-dental-lab {
+  --ink-2: #16170f;
+  --ink-3: #1d1e15;
+  --ink-4: #26271c;
+}
+.case-page--wedding-invitation {
+  --ink-2: #171112;
+  --ink-3: #1e1517;
+  --ink-4: #2a1d20;
+}
+.case-page--imsakiyah {
+  --ink-2: #0f1613;
+  --ink-3: #141d19;
+  --ink-4: #1e2a24;
+}
+@media (max-width: 480px) {
+  .ims-hero__title {
+    font-size: clamp(1.7rem, 8.6vw, 2.9rem);
   }
 }

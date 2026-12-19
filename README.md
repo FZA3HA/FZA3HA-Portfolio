@@ -1,6 +1,6 @@
 # FZA3HA Portfolio 2.0
 
-الموقع الشخصي لـ **FZA3HA — Software Engineer**: هوية بصرية مستقلة **Signal Index** (خلفيات فحمية دافئة + نصوص عظمية + **إشارة نحاسية واحدة** لكل الموقع والـCase Studies)، مشاريع بدراسات حالة مستقلة، عربي + إنجليزي، وثيم داكن فقط.
+الموقع الشخصي لـ **FZA3HA — Software Engineer**: هوية بصرية مستقلة **Night Field** (فحم داكن + نص عظمي + إشارة قرمزية محروقة واحدة، هندسة معمارية وتايبوغرافي تحريري)، مشاريع بدراسات حالة مستقلة، عربي + إنجليزي، وثيم داكن فقط.
 
 - **Stack:** React 19 · TypeScript · Vite 8 · Motion · Lucide · React Icons (`fa6`) · Vitest
 - **النشر:** GitHub Pages (Static، بدون Backend)
@@ -33,15 +33,16 @@ npm run dev        # http://localhost:5173
 
 ## الهوية البصرية
 
-- **Signal Index** — المصدر الوحيد للألوان: `src/styles/tokens.css`.
-  - خلفيات فحمية دافئة: `--ink #0f0e0c` · `--ink-2 #161512` · `--ink-3 #1d1b17` · `--ink-4 #2a2721` · `--paper #090806`.
-  - نصوص عظمية: `--bone #f2eee3` · `--bone-soft #d8d2c3` · `--muted #ada89b` · `--dim #8b8679`.
-  - **إشارة نحاسية واحدة فقط:** `--signal #d3a16c` (hover `#e2b683` · deep `#85562d` · نص فوقها `#14110d`) — ممنوع accent لكل مشروع/قسم أو أصفر ليموني/نيون أو gradients مبالغة.
-  - `--danger #e28f7c` للحالات الوظيفية فقط.
-  - الشيت الفاتح (`--sheet`) خاص بـCase ONE DENTAL LAB فقط.
+- **Night Field** — محطة إشارة في حقل ليلي: فحم داكن، نص عظمي، وإشارة قرمزية محروقة واحدة. المصدر الوحيد للألوان: `src/styles/tokens.css`.
+  - خلفيات الفحم: `--void #070806` · `--ink #0b0c0a` · `--ink-2 #121411` · `--ink-3 #191c17` · `--ink-4 #23271f` · `--paper #050604`.
+  - نصوص عظمية/طبشورية: `--chalk #ece8db` · `--chalk-soft #cfcabd` · `--muted #a09b8c` · `--dim #8a8577`.
+  - **إشارة واحدة فقط:** `--beacon #ff5c33` (hover `#ff7a57` · deep `#a6361a` · نص فوقها `#140a06`) — ممنوع accent لكل مشروع/قسم أو أصفر ليموني/نيون أو بنفسجي/وردي AI-style أو gradients مبالغة.
+  - `--danger #ff7a66` للحالات الوظيفية فقط.
+  - الشيت المدخّن (`--sheet`) خاص بـCase ONE DENTAL LAB فقط، وكل الـCases في بيئات داكنة متدرجة.
+- **الخطوط:** Syne (Latin display) · Reem Kufi (Arabic display) · IBM Plex Sans Arabic (body) · Space Mono (technical labels).
 - **أيقونات البراند الرسمية:** `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للأيقونات الوظيفية العامة فقط.
 - اللوجو الرسمي `public/logo/emblem.webp` يُعرض كما هو (`object-fit: contain`).
-- `favicon.svg`/`monogram.svg` بخلفية/حلقات الهوية الجديدة وشكل المونوجرام الفضي محفوظ · `og.jpg` 1200×630 بالهوية الجديدة · `theme-color #0f0e0c`.
+- `favicon.svg`/`monogram.svg` بخلفية/حلقات الهوية الحالية وشكل المونوجرام الفضي محفوظ · `og.jpg` 1200×630 بالهوية الحالية · `theme-color #0b0c0a`.
 
 ## البنية
 
@@ -66,11 +67,11 @@ reports/        تقارير الاختبارات والقرارات والمع�
 | # | المشروع | Slug | تصميم الـCase | الفريم المصغّر |
 | --- | --- | --- | --- | --- |
 | 01 | skyV | `skyv` | `.sky` — شيت إصدار/موديول | `app` |
-| 02 | ONE DENTAL LABORATORY | `one-dental-lab` | `.dental` — شيت عيادة على ورق عظمي | `browser` |
-| 03 | Wedding Invitation | `wedding-invitation` | `.wedding` — كارت دعوة بخط اليد | `phone` |
+| 02 | ONE DENTAL LABORATORY | `one-dental-lab` | `.dental` — شيت عيادة على سطح داكن مدخّن | `browser` |
+| 03 | Wedding Invitation | `wedding-invitation` | `.wedding` — كارت دعوة بخط العرض | `phone` |
 | 04 | FZA3HA Imsakiyah | `imsakiyah` | `.ims` — هلال داكن ونسختين Full + Lite | `dual` |
 
-كل المشاريع بنفس الإشارة النحاسية الواحدة — التمييز بالتايبوغرافي/التكوين/الفريم. أي مشروع جديد بدون تصميم مخصص بيستخدم `GenericCase` (9 أقسام مرقّمة).
+كل المشاريع بنفس الإشارة القرمزية الواحدة — التمييز بالتايبوغرافي/التكوين/الفريم. أي مشروع جديد بدون تصميم مخصص بيستخدم `GenericCase` (9 أقسام مرقّمة).
 
 ## إضافة مشروع جديد
 

@@ -1,6 +1,6 @@
 ---
 name: fza3ha-portfolio
-description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfolio). Use for any task touching this project — code, design, content, tests, docs or deployment. Covers the brand identity (Signal Index — single copper signal), design standards, code rules, task workflow, testing requirements, acceptance criteria and reporting format.
+description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfolio). Use for any task touching this project — code, design, content, tests, docs or deployment. Covers the brand identity (Night Field — single copper signal), design standards, code rules, task workflow, testing requirements, acceptance criteria and reporting format.
 ---
 
 # FZA3HA Portfolio 2.0 — Project Skill
@@ -14,25 +14,25 @@ description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfoli
 
 بناء هوية رقمية احترافية تعرض FZA3HA ومشاريعه وطريقة تفكيره، وتساعده على جذب العملاء والفرص. الموقع مستقل تمامًا عن الموقع القديم `E:\مواقع\1212` الذي **لا يُعدّل ولا يُنقل ولا يُحذف منه أي شيء** (قراءة فقط).
 
-## 2. الهوية البصرية (ثابتة — Signal Index)
+## 2. الهوية البصرية (ثابتة — Night Field)
 
 - الاسم: FZA3HA · المسمى: SOFTWARE ENGINEER.
-- Style: **Signal Index** — Warm Charcoal / Bone / Single Copper Signal · Indexed / Editorial / Technical.
+- Style: **Night Field** — محطة إشارة في حقل ليلي · Architectural / Editorial / Technical · Dark only.
 - الألوان الأساسية (`src/styles/tokens.css` هو المصدر الوحيد):
-  - خلفيات فحمية دافئة: `--ink #0f0e0c` · `--ink-2 #161512` · `--ink-3 #1d1b17` · `--ink-4 #2a2721` · `--paper #090806`.
-  - نصوص عظمية: `--bone #f2eee3` · `--bone-soft #d8d2c3` · `--muted #ada89b` · `--dim #8b8679`.
-  - **إشارة واحدة فقط (نحاسي):** `--signal #d3a16c` · hover `--signal-hover #e2b683` · deep `--signal-deep #85562d` · نص فوقها `--signal-ink #14110d`.
-  - `--danger #e28f7c` — للحالات الوظيفية (خطأ) فقط.
-  - قنوات الشفافية: `--ink-rgb`, `--bone-rgb`, `--signal-rgb`, `--signal-deep-rgb`.
-  - شيت فاتح خاص بـONE DENTAL LAB فقط: `--sheet #f2eee3` · `--sheet-2 #e8e2d6` · `--sheet-3 #faf8f2` · `--sheet-ink #14130f` · `--sheet-text #35322b` · `--sheet-muted #5e594f` · `--sheet-dim #666155` (أدنى تباين 4.78:1).
-- **لون إشارة واحد لكل الموقع وكل الـCase Studies:** ممنوع accent لكل مشروع أو قسم، وممنوع أصفر ليموني/نيون، وممنوع gradients/توهجات مبالغة. التمييز بين المشاريع بالتايبوغرافي والتكوين والفريم فقط.
-- الأيقونات: **أيقونات البراند الرسمية** من `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للأيقونات الوظيفية العامة فقط (أسهم، نسخ، إرسال، إلخ).
-- الخطوط: **Caveat** (خط اليد للاتيني — نفس شكل خط الموقع القديم) · **Alexandria** (عناوين عربي) · **IBM Plex Sans Arabic** (نصوص/واجهة عربي) · **Space Grotesk** (احتياطي لاتيني تقني) · **JetBrains Mono** (ليبلات/فهرس/ميتا).
+  - خلفيات الفحم الداكنة: `--void #070806` · `--ink #0b0c0a` · `--ink-2 #121411` · `--ink-3 #191c17` · `--ink-4 #23271f` · `--paper #050604`.
+  - نصوص عظمية/طبشورية: `--chalk #ece8db` · `--chalk-soft #cfcabd` · `--muted #a09b8c` · `--dim #8a8577`.
+  - **إشارة واحدة فقط (قرمزي محروق):** `--beacon #ff5c33` · hover `--beacon-hover #ff7a57` · deep `--beacon-deep #a6361a` · نص فوقها `--beacon-ink #140a06`.
+  - `--danger #ff7a66` — للحالات الوظيفية (خطأ) فقط.
+  - قنوات الشفافية: `--ink-rgb`, `--chalk-rgb`, `--beacon-rgb`, `--beacon-deep-rgb`.
+  - شيت Dental داكن مدخّن (ONE DENTAL LAB فقط): `--sheet #16170f` · `--sheet-2 #1d1e15` · `--sheet-3 #101108` · `--sheet-ink #ece8db` · `--sheet-text #cfcabd` · `--sheet-muted #a8a394` · `--sheet-dim #918c7e` · `--sheet-beacon #ff6a44`.
+- **إشارة واحدة لكل الموقع وكل الـCase Studies:** ممنوع accent لكل مشروع أو قسم، وممنوع أصفر ليموني/نيون أو بنفسجي/وردي AI-style، وممنوع gradients/توهجات مبالغة. التمييز بين المشاريع بالتايبوغرافي والتكوين والفريم فقط.
+- الأيقونات: **أيقونات البراند الرسمية** من `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للأيقونات الوظيفية العامة فقط.
+- الخطوط: **Syne** (Latin display) · **Reem Kufi** (Arabic display عبر fallback) · **IBM Plex Sans Arabic** (body) · **Space Mono** (ليبلات/فهرس/ميتا).
 - اللوجو الرسمي `public/logo/emblem.webp` — **لا تتغيّر هويته** (ممنوع إعادة رسم/قص/تمطيط/إعادة تلوين). يُعرض `object-fit: contain` مع مساحة حماية.
-- `favicon.svg` (خلفية `#0f0e0c` + ring `#2a2721`) و`monogram.svg` (ring `#2a2721`/`#1d1b17`) — شكل المونوجرام الفضي محفوظ، للفافيكون والـplaceholder فقط.
-- `og.jpg` 1200×630 بالهوية الجديدة، و`theme-color` في `index.html` = `#0f0e0c`.
-- الخلفية داكنة دائمًا (Dark mode فقط).
-- حدود رفيعة 1px بدرجة العظمي + إطارات offset صلبة (slip) — بدون زجاج/blur أو كروم فضي.
+- `favicon.svg` (خلفية `#0b0c0a` + ring `#23271f`) و`monogram.svg` (ring `#23271f`/`#191c17`) — شكل المونوجرام الفضي محفوظ، للفافيكون والـplaceholder فقط.
+- `og.jpg` 1200×630 بالهوية الحالية، و`theme-color` في `index.html` = `#0b0c0a`.
+- الخلفية داكنة دائمًا (Dark mode فقط) + حقل غبار إجرائي Canvas 2D وشبكة خطوط معمارية.
+- حدود رفيعة 1px وزوايا شبه حادة (`--r-sm 3px`) — بدون زجاج/blur أو كروت مدوّرة متكررة.
 - **مفيش Custom Cursor** — المؤشر الأصلي فقط.
 - **قسم الرحلة محذوف نهائيًا** ولا يوجد قسم بديل يحكيه.
 
@@ -40,12 +40,12 @@ description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfoli
 
 - التزم بالتوكنز في `src/styles/tokens.css` — ممنوع HEX/RGBA ملوّن خارج `tokens.css` (مسموح فقط `rgba(0,0,0,…)` للظلال و`#000` في masks).
 - CSS منطقي للـRTL (`margin-inline`, `inset-inline-start`...).
-- الحركة هادية وتخدم التراتب: Reveal خفيف، Ticker نحاسي، hover صغير — وكل الحركات تحترم `prefers-reduced-motion`.
+- الحركة هادية وتخدم التراتب: Reveal خفيف، Ticker مونو، hover صغير، حقل غبار بطيء — وكل الحركات تحترم `prefers-reduced-motion`.
 - حالات كاملة: hover / focus-visible / active / empty / pending / wip.
 - Responsive إجباري: 320 · 360 · 375 · 390 · 430 · 768 · 1300+ بصفر overflow أفقي.
 - Accessibility: تباين AA، labels، alt وصفي، skip link، **أهداف لمس ≥ 44×44px** على الموبايل، حد أدنى للنصوص المقروءة (الميكرو-ليبلز المونو ≥ ~10px).
 - العربي افتراضي، الإنجليزي عبر `/en`.
-- كل مشروع له تصميم Case Study مستقل يناسب طبيعته (skyV / Dental / Wedding / Imsakiyah) + `GenericCase` fallback لأي مشروع جديد — كلها بنفس لوحة الألوان النحاسية.
+- كل مشروع له تصميم Case Study مستقل يناسب طبيعته (skyV / Dental / Wedding / Imsakiyah) + `GenericCase` fallback لأي مشروع جديد — كلها بنفس الإشارة القرمزية الواحدة.
 - أقسام الرئيسية بالترتيب: Hero · 01 نبذة · 02 أعمال · 03 خبرات · 04 تواصل + Footer.
 
 ## 4. قواعد الكود

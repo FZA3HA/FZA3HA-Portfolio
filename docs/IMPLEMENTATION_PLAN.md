@@ -1,6 +1,6 @@
 # FZA3HA Portfolio 2.0 — Implementation Plan
 
-> الحالة: v2.0 منفّذ ومُختبر محليًا (هوية Signal Index بإشارة نحاسية واحدة + اختبار شامل). آخر تحديث: 2026-12-19.
+> الحالة: v2.0 منفّذ ومُختبر محليًا (هوية Night Field بإشارة قرمزية واحدة + اختبار شامل). آخر تحديث: 2026-12-19.
 
 ## 1. المعمارية
 
@@ -82,17 +82,17 @@ FZA3HA-Portfolio/
 | الداتا TypeScript مش JSON | تحقق أثناء البناء + autocomplete |
 | `asset()` تحل مسارات public مع الـbase | عشان الصور تفتح تحت الـsub-path |
 | بلوكات Pending للمحتوى الناقص | احترام قاعدة عدم اختراع المعلومات |
-| هوية Signal Index: توكنز فحمي/عظمي/نحاسي واحد (`tokens.css`) | هوية مستقلة موحّدة: Warm Charcoal / Bone / Single Copper Signal |
-| نظام خطوط مطابق للموقع القديم: Caveat (خط اليد للاتيني) + Alexandria (عربي Display) + IBM Plex Sans Arabic (نص) + Space Grotesk / JetBrains Mono (احتياطي تقني) | طلب المستخدم: نفس شكل الخط بتاع الموقع القديم؛ الخط المكسور للاتيني والعربي واضح للعربي |
+| هوية Night Field: توكنز فحم/عظمي/قرمزي واحد (`tokens.css`) | هوية مستقلة موحّدة: Night ground / Chalk / One ember signal |
+| نظام خطوط Night Field: Syne (لاتيني Display) + Reem Kufi (عربي Display) + IBM Plex Sans Arabic (نص) + Space Mono (تقني) | عيّنات مرندرة فعلًا لعربي وإنجليزي قبل الاختيار؛ Syne هندسي مميز وReem Kufi معماري كوفي ويناسبان هوية "محطة الإشارة" |
 | `projectStyle.ts` = `projectFrame` فقط (app/browser/phone/dual) | التمييز بين المشاريع بالتايبوغرافي والتكوين والفريم — بدون accent لوني لكل مشروع |
-| 4 تصاميم Case مستقلة + `GenericCase` fallback — كلها بالنحاسي الواحد | كل مشروع بتجربة تناسب عالمه وتلتزم بنفس الهوية؛ أي مشروع جديد يشتغل فورًا |
+| 4 تصاميم Case مستقلة + `GenericCase` fallback — كلها بالقرمزي الواحد | كل مشروع بتجربة تناسب عالمه وتلتزم بنفس الهوية؛ أي مشروع جديد يشتغل فورًا |
 | أيقونات البراند من `react-icons/fa6` عبر `SocialIcon` | شعارات رسمية بدل الرسم اليدوي؛ Lucide للوظائف العامة فقط |
 | حذف الـCustom Cursor | المؤشر الأصلي فقط — أبسط وأأمن |
 | حذف قسم الرحلة نهائيًا | قرار المستخدم — مفيش قسم بديل يحكيها |
 | Intro في `sessionStorage` (2.3s) وبيتخطى مع Reduced Motion | مرة واحدة لكل جلسة + احترام تفضيل المستخدم |
 | فورم التواصل: إرسال مباشر لـTelegram Bot API ببيانات `src/data/telegram.ts` + Worker اختياري `VITE_TG_ENDPOINT` + mailto fallback | يشتغل out-of-the-box على استضافة ثابتة؛ الـWorker أفضل أمنيًا (التوكن بره الـbundle) |
 | نص Telegram plain بدون `parse_mode` + honeypot `company` + حدود 80/120/2000 | المحتوى المدخل يفضل خامل + تقليل السبام |
-| `og.jpg` 1200×630 مولّدة بكارت HTML بالهوية النحاسية + `favicon.svg`/`monogram.svg` محدّثين | Social preview وفافيكون مطابقين للهوية |
+| `og.jpg` 1200×630 مولّدة بكارت HTML بالهوية القرمزية + `favicon.svg`/`monogram.svg` محدّثين | Social preview وفافيكون مطابقين للهوية |
 | إضافة المشاريع عبر OpenCode فقط (Skill + Docs) | مفيش Backend/CMS/AI Agent؛ الموافقة بند بند قبل أي إضافة |
 | المشروع في `D:\Projects\FZA3HA-Portfolio` | استقلال عن الموقع القديم والتزامًا بقاعدة عدم الكتابة على `C:` |
 
@@ -124,7 +124,7 @@ FZA3HA-Portfolio/
 | # | المرحلة | الحالة |
 | --- | --- | --- |
 | 1 | Setup & Docs | ✅ |
-| 2 | Design System (Signal Index) | ✅ |
+| 2 | Design System (Night Field) | ✅ |
 | 3 | Core Layout (Nav/Footer/Intro/Background) | ✅ |
 | 4 | Main Sections (Hero/About/Work/Expertise/Contact) | ✅ |
 | 5 | Case Studies (4 تصاميم + GenericCase) | ✅ |
@@ -133,7 +133,7 @@ FZA3HA-Portfolio/
 | 8 | Content Integration (المؤكد فقط) | ✅ |
 | 9 | Add-project Skill & Docs | ✅ |
 | 10 | OG Image + Docs Cleanup | ✅ |
-| 11 | توحيد الهوية: إشارة نحاسية واحدة + أيقونات براند رسمية + تنظيف الألوان القديمة | ✅ |
+| 11 | توحيد الهوية: إشارة قرمزية واحدة + أيقونات براند رسمية + تنظيف الألوان القديمة | ✅ |
 | 12 | Mobile QA 320–430 + أهداف اللمس 44×44 + Lighthouse 100 | ✅ |
 | 13 | Deployment | ⏳ جاهز، غير منشور |
 | 14 | Final Review | ✅ تقرير نهائي |
