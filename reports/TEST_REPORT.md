@@ -10,7 +10,7 @@
 | --- | --- |
 | `npm run typecheck` | ✅ exit 0 — بدون أخطاء |
 | `npm test` | ✅ 2 ملفات / 10 اختبارات ناجحة |
-| `npm run build` | ✅ exit 0 — `dist/index.html` 2.75 kB (2,759 bytes) |
+| `npm run build` | ✅ exit 0 — `dist/index.html` 2.73 kB (2,733 bytes) |
 | `dist/404.html` = `dist/index.html` | ✅ متطابقان (نفس SHA-256) |
 | جرد الألوان القديمة (مصدر + بناء) | ✅ 0 نتائج |
 | DOM computed colors (8 مسارات) | ✅ 0 ألوان قديمة |
@@ -19,6 +19,7 @@
 | الموبايل 320/360/375/390/430 | ✅ overflow = 0 · offenders = 0 · أهداف لمس ≥ 44×44 · لا نص < 9.5px |
 | Lighthouse (AR / EN / Case) | ✅ Accessibility 100 · Best Practices 100 · SEO 100 · failures: [] |
 | OG / Favicon / theme-color | ✅ OG 1200×630 (68,695 bytes) · theme-color `#0f0e0c` |
+| نظام الخطوط = الموقع القديم | ✅ Caveat + Alexandria + IBM Plex Sans Arabic + Space Grotesk + JetBrains Mono · Lighthouse 100 · موبايل 320–430 بدون overflow |
 
 ## 2. Type checking & Unit tests & Build
 
@@ -38,13 +39,13 @@ $ npm run build      →  tsc --noEmit && vite build                (exit 0, bui
 
 | المخرج | الحجم | gzip |
 | --- | --- | --- |
-| `dist/index.html` (و`404.html`) | 2.75 kB (2,759 bytes) | 0.99 kB |
-| `dist/assets/index-BLhRqFir.css` | 60.18 kB (60,186 bytes) | 11.32 kB |
-| `dist/assets/index-BUUYmVyT.js` (main) | 431.99 kB (431,990 bytes) | 139.43 kB |
+| `dist/index.html` (و`404.html`) | 2.73 kB (2,733 bytes) | 0.97 kB |
+| `dist/assets/index-CFZnSFex.css` | 60.74 kB (60,743 bytes) | 11.35 kB |
+| `dist/assets/index-D9dptjm8.js` (main) | 431.99 kB (431,990 bytes) | 139.43 kB |
 | `rolldown-runtime-Dl_DZoUm.js` | 0.59 kB | 0.35 kB |
-| `measure-D-Zn87-i.js` | 2.83 kB | 1.27 kB |
-| `drag-measure-B4OdRgx4.js` | 14.81 kB | 5.23 kB |
-| `layout-fetched-Cu5EDSbi.js` | 36.82 kB | 11.71 kB |
+| `measure-CNohWMJz.js` | 2.83 kB | 1.27 kB |
+| `drag-measure-dMnOCNeV.js` | 14.81 kB | 5.23 kB |
+| `layout-fetched-Bel_Bv3v.js` | 36.82 kB | 11.71 kB |
 
 > الـmain JS يشمل React + Router + Motion + Lucide المستخدمة + React Icons (`fa6`). أسماء الأصول أعلاه هي المخدومة فعليًا من الـpreview.
 
@@ -213,7 +214,7 @@ $ npm run build      →  tsc --noEmit && vite build                (exit 0, bui
 
 ## 12. حدود الاختبار (Known limitations)
 
-- **لا نشر فعلي على GitHub Pages** (مفيش git repo/ريموت/صلاحيات) — المعاينة محلية على Production preview فقط.
+- **النشر:** تم النشر على GitHub Pages (راجع القسم 13) — لكن الـcustom domain غير موجود، والخطوة القادمة أي دومين مخصص يحتاج تحديث OG/canonical/sitemap.
 - **Social preview** على WhatsApp/Telegram الفعلي لم يُختبر (يحتاج دومين منشور) — تم التحقق من الملف 1200×630 ومن وسوم OG.
 - **إرسال فورم التواصل للبوت** لم يُعَد اختباره بإرسال رسالة حقيقية في هذه الجولة (تجنّبًا لإرسال رسالة فعلية)؛ منطق الفورم والقياسات والتهيئة موجودة. التوكن المباشر في `src/data/telegram.ts` ظاهر في الـbundle — لازم تدويره ونقله لـWorker عبر `VITE_TG_ENDPOINT` (راجع `PENDING_INFORMATION.md`).
 - **Screen reader فعلي** (NVDA/VoiceOver) وقارئ لوحة مفاتيح كامل: لم يُنفّذ؛ التقييم عبر Lighthouse + فحص focus-visible + قياسات DOM.
@@ -222,3 +223,45 @@ $ npm run build      →  tsc --noEmit && vite build                (exit 0, bui
 - **hover** الفعلي مغطّى بمراجعة CSS/التوكنز وليس بلقطة تفاعل منفصلة.
 - **Lighthouse Performance score** غير متاح من الأداة المستخدمة (راجع القياسات الزمنية في القسم 10).
 - بيانات المحتوى الناقصة (Challenges وغيرها) لسه Pending حسب `PENDING_INFORMATION.md`.
+
+## 13. جولة الخط (مطابقة الموقع القديم) + النشر الفعلي
+
+### 13.1 نظام الخطوط
+
+طلب المستخدم: «اعمل نفس شكل الخط بتاع الموقع القديم». تمت قراءة نظام خطوط الموقع القديم من `E:\مواقع\1212` (**قراءة فقط**) وتطبيقه حرفيًا:
+
+| العنصر | الموقع القديم | الموقع الجديد بعد التعديل |
+| --- | --- | --- |
+| Google Fonts | Alexandria 400–700 · IBM Plex Sans Arabic 300–600 · Space Grotesk 500;700 · Caveat 400–700 · JetBrains Mono 400 | نفس القائمة بالظبط في `index.html` |
+| `--font-display` | `'Alexandria', 'IBM Plex Sans Arabic', …` | نفسها |
+| `--font-body` | `'IBM Plex Sans Arabic', …` | نفسها |
+| `--font-latin` | `'Space Grotesk', …` | نفسها |
+| `--font-mono` | `'JetBrains Mono', …` | نفسها |
+| `html[lang='en']` | Caveat أولًا للعرض والنص | نفس السلوك |
+| `html[lang='ar']` | Caveat أولًا مع الرجوع لـAlexandria / Plex Arabic / JetBrains Mono | نفس السلوك |
+
+- الخطوط القديمة (Bricolage Grotesque · Kufam · IBM Plex Mono · Amiri) اتشالت من `index.html` ومن كل الوثائق والـSkills.
+- الـWedding Case كان بيستخدم Amiri → بقى `var(--font-display)` مثل باقي الموقع.
+
+### 13.2 إثبات وقت التشغيل (Production preview)
+
+| العنصر | font-family المحسوب |
+| --- | --- |
+| `body` (AR) | `Caveat, "IBM Plex Sans Arabic", system-ui, sans-serif` |
+| `.hero__title` | `Caveat, Alexandria, "IBM Plex Sans Arabic", …` — 112.8px |
+| `.nav-link` | `Caveat, "IBM Plex Sans Arabic", …` — 14.7px |
+| `.frame__title` | `Caveat, "JetBrains Mono", "IBM Plex Sans Arabic", …` |
+| `html[lang='en']` | `Caveat, "Space Grotesk", cursive` للعرض والنص |
+
+- إعادة فحص الموبايل 320/360/375/390/430 (الرئيسية AR/EN + الـ4 Case Studies + 404): `overflow = 0` · `offenders = []` · أهداف لمس = 0 مشاكل · نص < 9.5px = 0 · صور مكسورة = 0.
+- إعادة Lighthouse بعد التغيير: الرئيسية AR **100/100/100** · الرئيسية EN **100/100/100** · Dental **100/100/100** (بدون failures).
+- `typecheck` exit 0 · `npm test` 2 ملفات/10 اختبارات · `npm run build` exit 0.
+
+### 13.3 النشر الفعلي (GitHub Pages)
+
+- الريبو: `https://github.com/FZA3HA/FZA3HA-Portfolio` (public) · 80 ملفًا مرفوعة على `main`.
+- GitHub Actions run ناجح: build (npm ci · npm test · npm run build · cp 404) ثم deploy.
+- الموقع الحقيقي: **https://fza3ha.github.io/FZA3HA-Portfolio/**
+- تحقق لايف في المتصفح: الرئيسية 200 · العنوان `FZA3HA | مهندس برمجيات` · `h1` = FZA3HA. · 4 مشاريع · اللوجو 512×512 · صفر صور مكسورة · `--signal #d3a16c` · `bodyBg rgb(15,14,12)`.
+- `/en/projects/one-dental-lab` تفتح لايف (LTR) بشيت الدنتال وصفر صور مكسورة. ملاحظة: GitHub Pages يرجّع HTTP 404 للوثيقة نفسها على المسارات الداخلية (SPA fallback عبر `404.html`) لكن التطبيق يفتح ويعمل — ده متوقع على GitHub Pages.
+- `og.jpg` و`favicon.svg` بيرجعوا 200 من الدومين الحقيقي.

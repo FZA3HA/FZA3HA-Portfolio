@@ -27,7 +27,7 @@ description: Project rules for FZA3HA Portfolio 2.0 (D:\Projects\FZA3HA-Portfoli
   - شيت فاتح خاص بـONE DENTAL LAB فقط: `--sheet #f2eee3` · `--sheet-2 #e8e2d6` · `--sheet-3 #faf8f2` · `--sheet-ink #14130f` · `--sheet-text #35322b` · `--sheet-muted #5e594f` · `--sheet-dim #666155` (أدنى تباين 4.78:1).
 - **لون إشارة واحد لكل الموقع وكل الـCase Studies:** ممنوع accent لكل مشروع أو قسم، وممنوع أصفر ليموني/نيون، وممنوع gradients/توهجات مبالغة. التمييز بين المشاريع بالتايبوغرافي والتكوين والفريم فقط.
 - الأيقونات: **أيقونات البراند الرسمية** من `react-icons/fa6` عبر `src/components/SocialIcon.tsx` (GitHub · Instagram · LinkedIn · X · YouTube · Telegram · WhatsApp · Envelope + fallback `FaLink`). Lucide للأيقونات الوظيفية العامة فقط (أسهم، نسخ، إرسال، إلخ).
-- الخطوط: **Bricolage Grotesque** (عناوين لاتيني) · **Kufam** (عناوين عربي عبر fallback) · **IBM Plex Sans Arabic** (نصوص/واجهة) · **IBM Plex Mono** (ليبلات/فهرس/ميتا) · **Amiri** (Wedding case فقط).
+- الخطوط: **Caveat** (خط اليد للاتيني — نفس شكل خط الموقع القديم) · **Alexandria** (عناوين عربي) · **IBM Plex Sans Arabic** (نصوص/واجهة عربي) · **Space Grotesk** (احتياطي لاتيني تقني) · **JetBrains Mono** (ليبلات/فهرس/ميتا).
 - اللوجو الرسمي `public/logo/emblem.webp` — **لا تتغيّر هويته** (ممنوع إعادة رسم/قص/تمطيط/إعادة تلوين). يُعرض `object-fit: contain` مع مساحة حماية.
 - `favicon.svg` (خلفية `#0f0e0c` + ring `#2a2721`) و`monogram.svg` (ring `#2a2721`/`#1d1b17`) — شكل المونوجرام الفضي محفوظ، للفافيكون والـplaceholder فقط.
 - `og.jpg` 1200×630 بالهوية الجديدة، و`theme-color` في `index.html` = `#0f0e0c`.

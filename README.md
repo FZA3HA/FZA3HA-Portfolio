@@ -67,7 +67,7 @@ reports/        تقارير الاختبارات والقرارات والمع�
 | --- | --- | --- | --- | --- |
 | 01 | skyV | `skyv` | `.sky` — شيت إصدار/موديول | `app` |
 | 02 | ONE DENTAL LABORATORY | `one-dental-lab` | `.dental` — شيت عيادة على ورق عظمي | `browser` |
-| 03 | Wedding Invitation | `wedding-invitation` | `.wedding` — كارت دعوة بخط Amiri | `phone` |
+| 03 | Wedding Invitation | `wedding-invitation` | `.wedding` — كارت دعوة بخط اليد | `phone` |
 | 04 | FZA3HA Imsakiyah | `imsakiyah` | `.ims` — هلال داكن ونسختين Full + Lite | `dual` |
 
 كل المشاريع بنفس الإشارة النحاسية الواحدة — التمييز بالتايبوغرافي/التكوين/الفريم. أي مشروع جديد بدون تصميم مخصص بيستخدم `GenericCase` (9 أقسام مرقّمة).

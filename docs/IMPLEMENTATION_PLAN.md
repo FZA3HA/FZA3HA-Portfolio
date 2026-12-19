@@ -83,7 +83,7 @@ FZA3HA-Portfolio/
 | `asset()` تحل مسارات public مع الـbase | عشان الصور تفتح تحت الـsub-path |
 | بلوكات Pending للمحتوى الناقص | احترام قاعدة عدم اختراع المعلومات |
 | هوية Signal Index: توكنز فحمي/عظمي/نحاسي واحد (`tokens.css`) | هوية مستقلة موحّدة: Warm Charcoal / Bone / Single Copper Signal |
-| Bricolage Grotesque + Kufam + IBM Plex Sans Arabic + IBM Plex Mono (+ Amiri للـWedding) | لاتيني Display جريء، عربي نظيف، مونو للفهرسة والميتا |
+| نظام خطوط مطابق للموقع القديم: Caveat (خط اليد للاتيني) + Alexandria (عربي Display) + IBM Plex Sans Arabic (نص) + Space Grotesk / JetBrains Mono (احتياطي تقني) | طلب المستخدم: نفس شكل الخط بتاع الموقع القديم؛ الخط المكسور للاتيني والعربي واضح للعربي |
 | `projectStyle.ts` = `projectFrame` فقط (app/browser/phone/dual) | التمييز بين المشاريع بالتايبوغرافي والتكوين والفريم — بدون accent لوني لكل مشروع |
 | 4 تصاميم Case مستقلة + `GenericCase` fallback — كلها بالنحاسي الواحد | كل مشروع بتجربة تناسب عالمه وتلتزم بنفس الهوية؛ أي مشروع جديد يشتغل فورًا |
 | أيقونات البراند من `react-icons/fa6` عبر `SocialIcon` | شعارات رسمية بدل الرسم اليدوي؛ Lucide للوظائف العامة فقط |

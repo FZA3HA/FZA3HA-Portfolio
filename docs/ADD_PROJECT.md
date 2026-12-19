@@ -107,7 +107,7 @@ OpenCode هيتبع الخطوات دي:
 - **مخصص:** لما المشروع يستاهل تصميم مختلف يناسب طبيعته — زي:
   - **skyV** → شيت إصدار/موديول (`.sky`)
   - **ONE DENTAL LABORATORY** → شيت عيادة على ورق عظمي (`.dental`) — الشيت الفاتح الوحيد المسموح
-  - **Wedding Invitation** → كارت دعوة بخط Amiri (`.wedding`)
+  - **Wedding Invitation** → كارت دعوة بخط اليد (`.wedding`)
   - **FZA3HA Imsakiyah** → هلال داكن ونسختين Full/Lite (`.ims`)
 
   الشرط: التصميم يقرأ من `caseStudy` فقط، أي حقل ناقص يعرض Pending، ويستخدم **توكنز Signal Index النحاسية فقط** (ممنوع accent جديد أو HEX/RGBA ملوّن خارج `tokens.css` أو gradients/توهجات مبالغة). أي أيقونة براند لازم تمر عبر `SocialIcon` الرسمي.

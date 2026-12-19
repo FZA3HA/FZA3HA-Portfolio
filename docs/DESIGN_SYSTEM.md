@@ -31,13 +31,14 @@
 
 | Token | القيمة |
 | --- | --- |
-| `--font-display` | `'Bricolage Grotesque', 'Kufam', system-ui, sans-serif` |
-| `--font-body` | `'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif` |
-| `--font-mono` | `'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace` |
+| `--font-display` | `'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif` (وعلى `html[lang='ar']`: `'Caveat'` أولًا) |
+| `--font-body` | `'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif` (وعلى `html[lang='ar']`/`[lang='en']`: `'Caveat'` أولًا) |
+| `--font-latin` | `'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, sans-serif` |
+| `--font-mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace` (وعلى `html[lang='ar']`: `'Caveat'` أولًا) |
 | `--leading-display` | 1.34 للعربي (`html[lang='ar']`) · 1.06 للإنجليزي |
 | `--text-xs` … `--text-4xl` | 0.75rem · 0.875rem · 1rem · 1.125rem · `clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem)` · `clamp(1.6rem, 1.25rem + 1.5vw, 2.3rem)` · `clamp(2.05rem, 1.35rem + 3vw, 3.5rem)` · `clamp(2.5rem, 1.4rem + 4.6vw, 5rem)` |
 | `--text-hero` | `clamp(3.5rem, 1.3rem + 11.2vw, 10.2rem)` |
-| عنوان الهيرو (`.hero__title`) | `clamp(3.2rem, 8.6vw, 8.8rem)` — Bricolage 800، تتبع `-0.045em`، سطر 0.88 (مع قواعد موبايل أصغر) |
+| عنوان الهيرو (`.hero__title`) | `clamp(3.2rem, 8.6vw, 8.8rem)` — Caveat (خط يد، الأوزان المتاحة 400–700)، تتبع `-0.045em`، سطر 0.88 (مع قواعد موبايل أصغر) |
 | خط الـWedding Case | `Amiri` للعناوين فقط |
 
 - قياسات فعلية لعنوان الرئيسية على الموبايل: 57.6px @320 · 58.1px @375 · 60.45px @390 · 66.65px @430.
@@ -99,7 +100,7 @@
 | --- | --- | --- | --- |
 | skyV | `.sky` | شيت إصدار/موديول: نافذة `skyV.exe` + بلوكات مرقّمة + rail جانبي للتقنيات/الروابط/الصورة | `app` |
 | ONE DENTAL LABORATORY | `.dental` | شيت عيادة على ورقة عظمية (توكنز `--sheet`) + فهرس جانبي بنقاط ready/pending + 9 مداخل | `browser` |
-| Wedding Invitation | `.wedding` | كارت دعوة مركزي بخط Amiri + صورة + فصول وأسباب مرقّمة (بدون gradients/توهجات) | `phone` |
+| Wedding Invitation | `.wedding` | كارت دعوة مركزي بخط اليد (Caveat/Alexandria) + صورة + فصول وأسباب مرقّمة (بدون gradients/توهجات) | `phone` |
 | FZA3HA Imsakiyah | `.ims` | ليل رمضان بهوية النحاسي: هلال داكن + بطاقتين Full/Lite + قصة + بانل جانبي | `dual` |
 | أي مشروع جديد | `.generic` | 9 أقسام مرقّمة: نظرة عامة → هدف → مشكلة → حل → مميزات → تقنيات → لقطات → تحديات → روابط | حسب `category` |
 

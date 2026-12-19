@@ -814,7 +814,7 @@ html[lang='ar'] .dental-entry__head h2 {
   font-size: 1rem;
 }
 .wedding-card__title {
-  font-family: 'Amiri', 'Kufam', serif;
+  font-family: var(--font-display);
   font-size: clamp(2.7rem, 7vw, 5.6rem);
   font-style: italic;
   font-weight: 700;
@@ -920,7 +920,7 @@ html[lang='ar'] .wedding-card__title {
 .wedding-chapter h2,
 .wedding-features h2,
 .wedding-side h2 {
-  font-family: 'Amiri', 'Kufam', serif;
+  font-family: var(--font-display);
   font-size: clamp(1.55rem, 2.3vw, 2.05rem);
   font-weight: 700;
   line-height: 1.25;

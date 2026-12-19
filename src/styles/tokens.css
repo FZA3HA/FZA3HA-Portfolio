@@ -59,10 +59,14 @@
   --sheet-line-strong: rgba(20, 19, 15, 0.3);
   --sheet-signal-soft: rgba(var(--signal-deep-rgb), 0.1);
 
-  /* ---------- type ---------- */
-  --font-display: 'Bricolage Grotesque', 'Kufam', system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  /* ---------- type ----------
+     Font system mirrors the previous FZA3HA site: Caveat hand-lettering
+     for Latin, Alexandria for Arabic display, IBM Plex Sans Arabic for
+     body copy, Space Grotesk / JetBrains Mono as technical fallbacks. */
+  --font-display: 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-latin: 'Space Grotesk', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -111,11 +115,19 @@
   --dur-slow: 640ms;
 }
 
-/* Arabic headlines use Kufam (per-glyph fallback) and need more
-   leading for descenders; Latin headlines stay tight. */
+/* Arabic headlines need more leading for descenders; Latin headlines
+   stay tight. Font overrides mirror the previous site: Caveat leads for
+   Latin glyphs, Arabic falls back to Alexandria / IBM Plex Sans Arabic. */
 html[lang='ar'] {
   --leading-display: 1.34;
+  --font-display: 'Caveat', 'Alexandria', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'Caveat', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-latin: 'Caveat', 'Space Grotesk', 'IBM Plex Sans Arabic', sans-serif;
+  --font-mono: 'Caveat', 'JetBrains Mono', 'IBM Plex Sans Arabic', ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 html[lang='en'] {
   --leading-display: 1.06;
+  --font-display: 'Caveat', 'Space Grotesk', cursive;
+  --font-body: 'Caveat', 'Space Grotesk', cursive;
+  --font-latin: 'Caveat', 'Space Grotesk', cursive;
 }

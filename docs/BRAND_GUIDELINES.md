@@ -12,7 +12,7 @@
 | Identity | Signal Index |
 | Personality | Indexed + Editorial + Technical |
 | Atmosphere | Warm Charcoal / Bone / Single Copper Signal |
-| Typography | Bricolage Grotesque + Kufam (AR display) + IBM Plex Sans Arabic + IBM Plex Mono (+ Amiri للـWedding case فقط) |
+| Typography | Caveat (Latin hand-lettering) + Alexandria (AR display) + IBM Plex Sans Arabic + Space Grotesk + JetBrains Mono |
 
 ## 2. اللوجو
 
@@ -116,11 +116,11 @@
 
 | الدور | الخط |
 | --- | --- |
-| Latin Display | **Bricolage Grotesque** (وزن 800، تتبع سلبي) |
-| Arabic Display | **Kufam** (عبر `--font-display` fallback مع Bricolage) |
-| Arabic/Latin Body & UI | **IBM Plex Sans Arabic** |
-| Labels / Index / Meta / Code | **IBM Plex Mono** |
-| Wedding Case فقط | **Amiri** (عناوين الدعوة) |
+| Latin Display / Hand-lettering | **Caveat** (الأساسي للاتيني — نفس شكل خط الموقع القديم) |
+| Arabic Display | **Alexandria** (عبر `--font-display` fallback) |
+| Arabic Body & UI | **IBM Plex Sans Arabic** |
+| Labels / Index / Meta / Code | **JetBrains Mono** (والعربي يرجع لـIBM Plex Sans Arabic) |
+| Technical fallback | **Space Grotesk** |
 
 - العربي بلا `letter-spacing` (القاعدة مطبقة عبر `html[dir='rtl']`).
 - العناوين الكبيرة اللاتينية: `letter-spacing` سالب ضيق (`-0.02em` إلى `-0.05em` حسب الحجم).

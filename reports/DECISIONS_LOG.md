@@ -50,7 +50,7 @@
 | `favicon.svg` (`#0f0e0c` + ring `#2a2721`) و`monogram.svg` (ring `#2a2721`/`#1d1b17`) | مطابقة الهوية الجديدة مع الحفاظ على شكل المونوجرام الفضي |
 | `og.jpg` 1200×630 مولّدة من كارت HTML بالهوية النحاسية | Social preview مطابق للهوية |
 | `theme-color #0f0e0c` في `index.html` | تطابق لون الخلفية الفعلي |
-| Bricolage Grotesque + Kufam + IBM Plex Sans Arabic + IBM Plex Mono + Amiri (Wedding فقط) | لاتيني Display جريء، عربي واضح، مونو للفهرسة والميتا |
+| نظام خطوط مطابق للموقع القديم: Caveat (خط اليد للاتيني) + Alexandria (عربي Display) + IBM Plex Sans Arabic (نص) + Space Grotesk / JetBrains Mono (احتياطي تقني) | طلب المستخدم: نفس شكل الخط بتاع الموقع القديم؛ الخط المكسور للاتيني والعربي واضح للعربي |
 | رقم قسم/مشروع تلقائي من البيانات | `Work.tsx` يحسب `projects.length` والـ`ProjectCard` ياخد index + 1 |
 | حذف الـCustom Cursor | المؤشر الأصلي فقط — أبسط وأأمن |
 | Intro في `sessionStorage` (2.3s) وبيتخطى مع Reduced Motion | مرة واحدة لكل جلسة + احترام تفضيل المستخدم |
