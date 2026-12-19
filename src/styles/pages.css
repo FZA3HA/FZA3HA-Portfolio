@@ -1,0 +1,1504 @@
+/* ============================================================
+   FZA3HA Portfolio 2.0 — project pages.
+   Every project has its own case-study layout inside one shared
+   palette (charcoal / bone / copper):
+     skyV              release / module sheet
+     ONE DENTAL LAB    clinical chart on bone paper
+     Wedding Invitation invitation card
+     Imsakiyah         Ramadan night + two builds
+     fallback          clean generic case
+   ============================================================ */
+
+.case-page {
+  position: relative;
+  padding-block-start: calc(var(--nav-h) + clamp(18px, 2.6vw, 34px));
+  padding-block-end: clamp(48px, 7vw, 96px);
+  overflow: clip;
+}
+
+.project-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--dur-fast) ease, gap var(--dur-fast) ease;
+}
+html[dir='rtl'] .project-back {
+  letter-spacing: 0.02em;
+}
+.project-back svg {
+  width: 15px;
+  height: 15px;
+}
+html[dir='rtl'] .project-back svg {
+  scale: -1 1;
+}
+.project-back:hover {
+  color: var(--signal);
+  gap: 12px;
+}
+
+.case-kicker {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+html[dir='rtl'] .case-kicker {
+  letter-spacing: 0.02em;
+}
+.case-kicker > span:first-child {
+  color: var(--signal);
+}
+
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block-start: 24px;
+}
+.case-page .btn--primary {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+.case-page .btn--primary:hover {
+  background: var(--signal-hover);
+}
+.case-page .btn--ghost:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: var(--signal-faint);
+}
+.case-page .pending > svg {
+  color: var(--signal);
+}
+
+.case-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.case-block__head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block-end: 18px;
+}
+.case-block__head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+}
+html[lang='ar'] .case-block__head h2 {
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* ---------- shared link list ---------- */
+
+.case-links {
+  display: grid;
+  gap: 8px;
+}
+.case-links a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--bone-soft);
+  transition:
+    border-color var(--dur-fast) ease,
+    color var(--dur-fast) ease,
+    background var(--dur-fast) ease;
+}
+.case-links a svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.case-links a svg:last-child {
+  margin-inline-start: auto;
+  width: 14px;
+  height: 14px;
+  opacity: 0.55;
+}
+.case-links a:hover {
+  border-color: var(--signal-line);
+  color: var(--signal);
+  background: var(--signal-faint);
+}
+
+/* ---------- prev / next ---------- */
+
+.project-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 2vw, 20px);
+  margin-block-start: clamp(44px, 6vw, 80px);
+  padding-block-start: clamp(24px, 3vw, 36px);
+  border-block-start: 1px solid var(--line);
+}
+.project-nav__link {
+  display: grid;
+  gap: 6px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--ink-2);
+  transition:
+    border-color var(--dur-fast) ease,
+    background var(--dur-fast) ease,
+    transform var(--dur-fast) var(--ease-out);
+}
+.project-nav__link:hover {
+  border-color: var(--signal-line);
+  background: var(--ink-3);
+  transform: translateY(-2px);
+}
+.project-nav__link--next {
+  text-align: end;
+  justify-items: end;
+}
+.project-nav__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+html[dir='rtl'] .project-nav__label {
+  letter-spacing: 0.02em;
+}
+.project-nav__label svg {
+  width: 14px;
+  height: 14px;
+  color: var(--signal);
+}
+html[dir='rtl'] .project-nav__label svg {
+  scale: -1 1;
+}
+.project-nav__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--bone);
+}
+.project-nav__kind {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+
+/* ============================================================
+   1) skyV — release sheet
+   ============================================================ */
+
+.sky-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: center;
+  padding-block: clamp(28px, 4.5vw, 64px) clamp(36px, 5vw, 72px);
+}
+.sky-hero__copy {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  min-width: 0;
+}
+.sky-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 8.4vw, 8rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--bone);
+}
+.sky-hero__title span {
+  color: var(--signal);
+  animation: skyBlink 1.2s steps(2, start) infinite;
+}
+@keyframes skyBlink {
+  50% {
+    opacity: 0;
+  }
+}
+.sky-hero__summary {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.85;
+}
+.sky-hero__copy .case-actions {
+  margin-block-start: 4px;
+}
+.sky-hero__visual {
+  min-width: 0;
+}
+
+.sky-window {
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--ink-2);
+  box-shadow:
+    0 30px 60px -30px rgba(0, 0, 0, 0.9),
+    14px 14px 0 -1px rgba(var(--signal-rgb), 0.32);
+  transform: rotate(0.8deg);
+}
+html[dir='rtl'] .sky-window {
+  transform: rotate(-0.8deg);
+}
+.sky-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding-inline: 14px;
+  direction: ltr;
+  border-block-end: 1px solid var(--line);
+  background: var(--ink-3);
+}
+.sky-window__dots {
+  display: flex;
+  gap: 6px;
+}
+.sky-window__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(var(--bone-rgb), 0.22);
+}
+.sky-window__dots i:first-child {
+  background: var(--signal);
+}
+.sky-window__title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--bone-soft);
+  direction: ltr;
+}
+.sky-window__tag {
+  margin-inline-start: auto;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.sky-window__screen {
+  aspect-ratio: 16 / 10;
+  background: var(--paper);
+}
+.sky-window__screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sky-window__screen--empty {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.sky-window__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-block-start: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sky-window__foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.sky-window__foot .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.sky-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+  padding-block-start: clamp(12px, 2vw, 20px);
+}
+.sky-main {
+  display: grid;
+  min-width: 0;
+}
+.sky-block {
+  padding-block: clamp(26px, 3.6vw, 44px);
+  border-block-start: 1px solid var(--line);
+}
+.sky-block:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+.sky-prose {
+  display: grid;
+  gap: 12px;
+  max-width: 66ch;
+}
+.sky-prose p {
+  color: var(--muted);
+  font-size: 1.01rem;
+  line-height: 1.9;
+}
+.sky-prose p:first-child {
+  color: var(--bone-soft);
+}
+.sky-callout {
+  display: grid;
+  gap: 6px;
+  max-width: 66ch;
+  margin-block-start: 20px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--signal);
+  border-radius: var(--r-md);
+  background: var(--ink-2);
+}
+.sky-callout .micro-label {
+  margin-block-end: 0;
+}
+.sky-callout p {
+  color: var(--bone-soft);
+  line-height: 1.85;
+}
+.sky-checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sky-checks li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--ink-2);
+  color: var(--bone-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.sky-checks__box {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 6px;
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+.sky-checks__box svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 3;
+}
+
+.sky-aside {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: grid;
+  gap: 14px;
+}
+.sky-card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--ink-2);
+}
+.sky-card .micro-label {
+  margin-block-end: 0;
+  color: var(--signal);
+}
+.sky-specs {
+  display: grid;
+}
+.sky-specs li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 10px;
+  border-block-end: 1px dashed var(--line);
+}
+.sky-specs li:last-child {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+.sky-specs li span {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--signal);
+}
+.sky-specs li strong {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--bone);
+}
+.sky-mini {
+  display: grid;
+  gap: 8px;
+}
+.sky-mini img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.sky-mini figcaption {
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+/* ============================================================
+   2) ONE DENTAL LABORATORY — clinical chart on paper
+   ============================================================ */
+
+.dental-hero {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 880px;
+  margin-inline: auto;
+  padding-block: clamp(28px, 4.5vw, 60px) clamp(34px, 4.5vw, 56px);
+  text-align: center;
+}
+.dental-hero__logo {
+  width: 132px;
+  aspect-ratio: 8 / 5;
+  margin-block-end: 6px;
+  overflow: hidden;
+  border: 1px solid var(--signal-line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow:
+    0 18px 40px -22px rgba(0, 0, 0, 0.9),
+    8px 8px 0 -1px rgba(var(--signal-rgb), 0.3);
+}
+.dental-hero__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dental-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-wrap: balance;
+}
+html[lang='ar'] .dental-hero__title {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.dental-hero__summary {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.85;
+}
+.dental-hero .case-actions {
+  margin-block-start: 6px;
+}
+
+.dental-sheet {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  margin-block-start: clamp(6px, 1.5vw, 18px);
+  overflow: hidden;
+  border-radius: var(--r-lg);
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.85);
+}
+.dental-sheet__side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: clamp(24px, 2.6vw, 36px) clamp(20px, 2.2vw, 30px);
+  background: var(--sheet-2);
+  border-inline-end: 1px solid var(--sheet-line);
+}
+.dental-sheet__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sheet-muted);
+}
+html[dir='rtl'] .dental-sheet__title {
+  letter-spacing: 0.02em;
+}
+.dental-sheet__title span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: var(--sheet-ink);
+  color: var(--sheet);
+  font-size: 0.62rem;
+}
+.dental-index {
+  display: grid;
+  gap: 2px;
+}
+.dental-index a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sheet-ink);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.dental-index__no {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--sheet-dim);
+}
+.dental-index i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  margin-inline-start: auto;
+  border: 1.5px solid var(--sheet-dim);
+  border-radius: 50%;
+}
+.dental-index a[data-state='ready'] i {
+  border-color: var(--signal-deep);
+  background: var(--signal-deep);
+}
+.dental-index a:hover {
+  background: rgba(var(--ink-rgb), 0.06);
+  color: var(--signal-deep);
+}
+.dental-sheet__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block-start: auto;
+}
+.dental-sheet .tag {
+  border-color: var(--sheet-line-strong);
+  color: var(--sheet-text);
+}
+
+.dental-sheet__body {
+  min-width: 0;
+  padding: clamp(10px, 1.5vw, 20px) clamp(22px, 3.4vw, 52px) clamp(26px, 3vw, 44px);
+}
+.dental-entry {
+  display: grid;
+  gap: 12px;
+  padding-block: clamp(20px, 2.6vw, 30px);
+  border-block-end: 1px solid var(--sheet-line);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.dental-entry:last-child {
+  border-block-end: 0;
+}
+.dental-entry__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.dental-entry__head > span {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--signal-deep);
+}
+.dental-entry__head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sheet-ink);
+}
+html[lang='ar'] .dental-entry__head h2 {
+  line-height: 1.5;
+}
+.dental-entry__body {
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 34px;
+}
+.dental-entry__body > p {
+  max-width: 68ch;
+  color: var(--sheet-text);
+  font-size: 0.98rem;
+  line-height: 1.9;
+}
+.dental-entry__body > p:first-child {
+  color: var(--sheet-ink);
+  font-weight: 500;
+}
+.dental-entry .pending {
+  border-color: var(--sheet-line-strong);
+  background: rgba(var(--ink-rgb), 0.04);
+  color: var(--sheet-muted);
+}
+.dental-entry .pending > svg {
+  color: var(--signal-deep);
+}
+.dental-entry .pending__title {
+  color: var(--sheet-ink);
+}
+.dental-entry .pending p {
+  color: var(--sheet-muted);
+  font-size: 0.85rem;
+}
+.dental-entry .case-links a {
+  border-color: var(--sheet-line-strong);
+  color: var(--sheet-ink);
+}
+.dental-entry .case-links a:hover {
+  border-color: var(--signal-deep);
+  color: var(--signal-deep);
+  background: var(--sheet-signal-soft);
+}
+.dental-entry .case-tags .tag {
+  border-color: rgba(var(--signal-deep-rgb), 0.45);
+  color: var(--signal-deep);
+  background: var(--sheet-signal-soft);
+}
+.dental-features {
+  display: grid;
+  gap: 8px;
+}
+.dental-features li {
+  position: relative;
+  padding-inline-start: 22px;
+  color: var(--sheet-ink);
+  line-height: 1.7;
+}
+.dental-features li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.62em;
+  inset-inline-start: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--signal-deep);
+}
+.dental-browser {
+  overflow: hidden;
+  border: 1px solid var(--sheet-line-strong);
+  border-radius: 12px;
+  background: var(--sheet-3);
+  box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.5);
+}
+.dental-browser__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  padding-inline: 12px;
+  direction: ltr;
+  background: var(--sheet-ink);
+}
+.dental-browser__dots {
+  display: flex;
+  gap: 5px;
+}
+.dental-browser__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(var(--bone-rgb), 0.28);
+}
+.dental-browser__dots i:first-child {
+  background: var(--signal);
+}
+.dental-browser__url {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: rgba(var(--bone-rgb), 0.72);
+  direction: ltr;
+}
+.dental-browser__shot {
+  border-block-end: 1px solid var(--sheet-line);
+}
+.dental-browser__shot:last-child {
+  border-block-end: 0;
+}
+.dental-browser__shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.dental-browser__shot figcaption {
+  padding: 8px 12px;
+  background: var(--sheet-2);
+  font-size: 0.72rem;
+  color: var(--sheet-muted);
+}
+
+/* ============================================================
+   3) Wedding Invitation — invitation card
+   ============================================================ */
+
+.wedding-card {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 860px;
+  margin: clamp(16px, 3vw, 32px) auto 0;
+  padding: clamp(36px, 5.5vw, 68px) clamp(22px, 5vw, 64px);
+  border: 1px solid var(--signal-line);
+  border-radius: 28px;
+  background: var(--ink-2);
+  box-shadow:
+    0 40px 80px -46px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 6px var(--ink-2),
+    inset 0 0 0 7px var(--signal-line);
+  text-align: center;
+}
+.wedding-card__orn {
+  color: var(--signal);
+  font-size: 1rem;
+}
+.wedding-card__title {
+  font-family: 'Amiri', 'Kufam', serif;
+  font-size: clamp(2.7rem, 7vw, 5.6rem);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+html[lang='ar'] .wedding-card__title {
+  font-style: normal;
+  line-height: 1.35;
+}
+.wedding-card__rule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(260px, 64%);
+  color: var(--signal);
+  font-size: 0.66rem;
+}
+.wedding-card__rule::before,
+.wedding-card__rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(var(--signal-rgb), 0.5);
+}
+.wedding-card__summary {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.9;
+}
+.wedding-card__tags {
+  justify-content: center;
+}
+.wedding-card__tags .tag {
+  border-color: var(--signal-line);
+}
+.wedding-card__actions {
+  justify-content: center;
+  margin-block-start: 6px;
+}
+
+.wedding-main {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: start;
+  margin-block-start: clamp(48px, 7vw, 96px);
+}
+.wedding-photo {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.wedding-photo__arch {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid var(--signal-line);
+  border-radius: 999px 999px 20px 20px;
+  background: var(--ink-2);
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.9);
+}
+.wedding-photo__arch img {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px 999px 12px 12px;
+  object-fit: cover;
+  object-position: center 42%;
+}
+.wedding-photo__arch .pending {
+  height: 100%;
+  align-content: center;
+}
+.wedding-photo figcaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dim);
+  font-size: 0.78rem;
+  text-align: center;
+}
+.wedding-story {
+  display: grid;
+  gap: clamp(24px, 3vw, 36px);
+}
+.wedding-chapter {
+  display: grid;
+  gap: 10px;
+  padding-block-end: clamp(22px, 3vw, 34px);
+  border-block-end: 1px solid var(--line);
+}
+.wedding-chapter:last-child {
+  border-block-end: 0;
+  padding-block-end: 0;
+}
+.wedding-chapter h2,
+.wedding-features h2,
+.wedding-side h2 {
+  font-family: 'Amiri', 'Kufam', serif;
+  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--bone);
+}
+html[lang='ar'] .wedding-chapter h2,
+html[lang='ar'] .wedding-features h2,
+html[lang='ar'] .wedding-side h2 {
+  line-height: 1.5;
+}
+.wedding-chapter p {
+  max-width: 60ch;
+  color: var(--muted);
+  line-height: 1.95;
+}
+.wedding-chapter p:first-of-type {
+  color: var(--bone-soft);
+  font-size: 1.04rem;
+}
+.wedding-chapter .pending,
+.wedding-features .pending,
+.wedding-side .pending {
+  border-color: var(--signal-line);
+  background: var(--signal-faint);
+}
+
+.wedding-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  margin-block-start: clamp(44px, 6vw, 84px);
+  padding-block-start: clamp(32px, 4vw, 52px);
+  border-block-start: 1px solid var(--line);
+}
+.wedding-features {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+}
+.wedding-reasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-start: 10px;
+}
+.wedding-reasons li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--ink-2);
+  color: var(--bone-soft);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.wedding-reasons__no {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--signal);
+}
+.wedding-side {
+  display: grid;
+  gap: 26px;
+}
+.wedding-side__block {
+  display: grid;
+  gap: 10px;
+}
+.wedding-note p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+/* ============================================================
+   4) FZA3HA Imsakiyah — Ramadan night, two builds
+   ============================================================ */
+
+.ims-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding-block: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 48px);
+}
+.ims-hero__copy {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  min-width: 0;
+}
+.ims-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 6.6vw, 6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  color: var(--bone);
+  text-wrap: balance;
+}
+html[lang='ar'] .ims-hero__title {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.ims-hero__summary {
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.9;
+}
+.ims-hero__copy .case-actions {
+  margin-block-start: 6px;
+}
+
+.ims-hero__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  justify-self: end;
+  width: min(100%, 360px);
+  aspect-ratio: 1;
+}
+.ims-arch-outline {
+  position: absolute;
+  inset: 6% 8% 4%;
+  border: 1px solid var(--signal-line);
+  border-radius: 999px 999px 20px 20px;
+}
+.ims-arch-outline::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px dashed rgba(var(--signal-rgb), 0.25);
+  border-radius: inherit;
+}
+.ims-crescent {
+  position: relative;
+  width: 56%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--signal);
+}
+.ims-crescent::after {
+  content: '';
+  position: absolute;
+  inset: -8% -34% 10% 24%;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.ims-star {
+  position: absolute;
+  inset-block-start: 22%;
+  inset-inline-end: 18%;
+  width: 34px;
+  height: 34px;
+  color: var(--signal);
+}
+
+.ims-builds-wrap {
+  margin-block-start: clamp(8px, 1.5vw, 16px);
+}
+.ims-builds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.6vw, 32px);
+  margin-block-start: 16px;
+}
+.ims-build {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 22px 22px 16px 16px;
+  background: var(--ink-2);
+  transition:
+    transform var(--dur-mid) var(--ease-out),
+    border-color var(--dur-mid) ease;
+}
+.ims-build:hover {
+  transform: translateY(-3px);
+  border-color: var(--signal-line);
+}
+.ims-build__arch {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-block-end: 1px solid var(--line);
+  background: var(--paper);
+}
+.ims-build__arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ims-build__body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 16px 18px;
+}
+.ims-build__body .case-kicker {
+  color: var(--signal);
+}
+.ims-build__body h2 {
+  flex: 1 1 auto;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--bone);
+}
+.ims-build__body a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid var(--signal-line);
+  border-radius: var(--r-full);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--signal);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.ims-build__body a svg {
+  width: 14px;
+  height: 14px;
+}
+.ims-build__body a:hover {
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+.ims-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 320px);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+  margin-block-start: clamp(40px, 5.5vw, 72px);
+}
+.ims-story__main {
+  display: grid;
+  min-width: 0;
+}
+.ims-block {
+  padding-block: clamp(24px, 3.2vw, 38px);
+  border-block-start: 1px solid var(--line);
+}
+.ims-block:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+.ims-block > p {
+  max-width: 66ch;
+  color: var(--muted);
+  line-height: 1.95;
+}
+.ims-block > p:first-of-type {
+  color: var(--bone-soft);
+}
+.ims-block > p + p {
+  margin-block-start: 12px;
+}
+.ims-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ims-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ink-2);
+  color: var(--bone-soft);
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+.ims-features svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--signal);
+}
+.ims-aside {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  display: grid;
+  gap: 14px;
+}
+.ims-panel {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--ink-2);
+}
+.ims-panel .micro-label {
+  margin-block-end: 0;
+  color: var(--signal);
+}
+
+/* ============================================================
+   5) Generic fallback case (future projects)
+   ============================================================ */
+
+.generic-hero {
+  display: grid;
+  gap: 16px;
+  max-width: 860px;
+  padding-block: clamp(28px, 4vw, 56px);
+}
+.generic-hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  color: var(--bone);
+}
+html[lang='ar'] .generic-hero h1 {
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.generic-hero__summary {
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+  line-height: 1.85;
+}
+.generic-hero .case-actions {
+  margin-block-start: 4px;
+}
+.generic-cover {
+  aspect-ratio: 16 / 8;
+  margin-block: 10px clamp(28px, 4vw, 48px);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+}
+.generic-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.generic-body {
+  display: grid;
+  max-width: 920px;
+}
+.generic-block {
+  display: grid;
+  gap: 8px;
+  padding-block: clamp(24px, 3vw, 36px);
+  border-block-start: 1px solid var(--line);
+}
+.generic-block__body {
+  display: grid;
+  gap: 12px;
+  max-width: 68ch;
+}
+.generic-block__body > p {
+  color: var(--muted);
+  line-height: 1.9;
+}
+.generic-block__body > p:first-child {
+  color: var(--bone-soft);
+}
+.generic-list {
+  display: grid;
+  gap: 8px;
+}
+.generic-list li {
+  position: relative;
+  padding-inline-start: 22px;
+  color: var(--bone-soft);
+  line-height: 1.75;
+}
+.generic-list li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0.68em;
+  inset-inline-start: 0;
+  width: 12px;
+  height: 1px;
+  background: var(--signal);
+}
+.generic-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.generic-shots figure {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--ink-2);
+}
+.generic-shots img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.generic-shots figcaption {
+  padding: 10px 14px;
+  border-block-start: 1px solid var(--line);
+  font-size: 0.74rem;
+  color: var(--dim);
+}
+
+/* ============================================================
+   404
+   ============================================================ */
+
+.notfound {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding-block: calc(var(--nav-h) + 40px) 60px;
+  text-align: center;
+}
+.notfound__inner {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.notfound__mark {
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+  margin-block-end: 10px;
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: var(--paper);
+  box-shadow: 10px 10px 0 -1px var(--signal);
+}
+.notfound__mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.notfound__code {
+  font-family: var(--font-display);
+  font-size: clamp(5.5rem, 19vw, 12rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--signal);
+}
+.notfound h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--bone);
+}
+.notfound p {
+  max-width: 40ch;
+  color: var(--muted);
+}
+.notfound .btn {
+  margin-block-start: 10px;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 980px) {
+  .sky-hero {
+    grid-template-columns: 1fr;
+    gap: clamp(32px, 5vw, 48px);
+    padding-block: clamp(24px, 4vw, 40px) clamp(32px, 5vw, 52px);
+  }
+  .sky-window,
+  html[dir='rtl'] .sky-window {
+    transform: none;
+    max-width: 620px;
+  }
+  .sky-layout,
+  .ims-story {
+    grid-template-columns: 1fr;
+  }
+  .sky-aside,
+  .ims-aside {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ims-hero {
+    grid-template-columns: 1fr;
+    padding-block: clamp(24px, 4vw, 40px) clamp(24px, 4vw, 36px);
+  }
+  .ims-hero__art {
+    display: none;
+  }
+  .wedding-main,
+  .wedding-lower {
+    grid-template-columns: 1fr;
+  }
+  .wedding-photo {
+    position: static;
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 860px) {
+  .dental-sheet {
+    grid-template-columns: 1fr;
+  }
+  .dental-sheet__side {
+    gap: 16px;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--sheet-line);
+  }
+  .dental-index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dental-sheet__tags {
+    margin-block-start: 0;
+  }
+  .project-nav {
+    grid-template-columns: 1fr;
+  }
+  .project-nav__link--next {
+    text-align: start;
+    justify-items: start;
+  }
+}
+
+@media (max-width: 680px) {
+  .sky-checks,
+  .wedding-reasons,
+  .ims-features,
+  .ims-builds,
+  .generic-shots {
+    grid-template-columns: 1fr;
+  }
+  .sky-aside,
+  .ims-aside {
+    grid-template-columns: 1fr;
+  }
+  .dental-index {
+    grid-template-columns: 1fr;
+  }
+  .dental-entry__body {
+    padding-inline-start: 0;
+  }
+  .case-actions .btn {
+    flex: 1 1 auto;
+  }
+  .wedding-reasons li,
+  .sky-checks li {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .sky-hero__title {
+    font-size: clamp(2.8rem, 17vw, 4rem);
+  }
+  .dental-hero__title {
+    font-size: clamp(1.7rem, 8.6vw, 2.4rem);
+  }
+  .wedding-card {
+    padding: 30px 18px;
+    border-radius: 22px;
+  }
+  .sky-block,
+  .ims-block {
+    padding-block: 24px;
+  }
+}

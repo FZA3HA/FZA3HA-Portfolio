@@ -1,0 +1,121 @@
+/* ============================================================
+   FZA3HA Portfolio 2.0 — design tokens
+   Identity: "Signal Index" — warm charcoal, bone type, one copper
+   signal. Every section and every case study shares this palette;
+   projects are distinguished by layout and frame, never by a new
+   accent hue.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- surfaces — warm charcoal ---------- */
+  --ink: #0f0e0c;
+  --ink-2: #161512;
+  --ink-3: #1d1b17;
+  --ink-4: #2a2721;
+  --paper: #090806;
+
+  /* ---------- text — bone neutrals ---------- */
+  --bone: #f2eee3;
+  --bone-soft: #d8d2c3;
+  --muted: #ada89b;
+  --dim: #8b8679;
+
+  /* ---------- channels (single source for translucent tints) ---------- */
+  --ink-rgb: 15, 14, 12;
+  --bone-rgb: 242, 238, 227;
+  --signal-rgb: 211, 161, 108;
+  --signal-deep-rgb: 133, 86, 45;
+
+  /* ---------- lines & neutral washes ---------- */
+  --line: rgba(var(--bone-rgb), 0.14);
+  --line-strong: rgba(var(--bone-rgb), 0.3);
+  --line-soft: rgba(var(--bone-rgb), 0.07);
+  --wash: rgba(var(--bone-rgb), 0.04);
+  --wash-strong: rgba(var(--bone-rgb), 0.075);
+
+  /* ---------- single accent — copper signal ---------- */
+  --signal: #d3a16c;
+  --signal-hover: #e2b683;
+  --signal-deep: #85562d;
+  --signal-ink: #14110d;
+  --signal-soft: rgba(var(--signal-rgb), 0.12);
+  --signal-faint: rgba(var(--signal-rgb), 0.055);
+  --signal-line: rgba(var(--signal-rgb), 0.42);
+
+  /* ---------- semantic only ---------- */
+  --danger: #e28f7c;
+
+  /* ---------- light sheet (ONE DENTAL LAB) — ink on bone ---------- */
+  --sheet: #f2eee3;
+  --sheet-2: #e8e2d6;
+  --sheet-3: #faf8f2;
+  --sheet-ink: #14130f;
+  --sheet-text: #35322b;
+  --sheet-muted: #5e594f;
+  --sheet-dim: #666155;
+  --sheet-line: rgba(20, 19, 15, 0.14);
+  --sheet-line-strong: rgba(20, 19, 15, 0.3);
+  --sheet-signal-soft: rgba(var(--signal-deep-rgb), 0.1);
+
+  /* ---------- type ---------- */
+  --font-display: 'Bricolage Grotesque', 'Kufam', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
+  --text-2xl: clamp(1.6rem, 1.25rem + 1.5vw, 2.3rem);
+  --text-3xl: clamp(2.05rem, 1.35rem + 3vw, 3.5rem);
+  --text-4xl: clamp(2.5rem, 1.4rem + 4.6vw, 5rem);
+  --text-hero: clamp(3.5rem, 1.3rem + 11.2vw, 10.2rem);
+
+  /* ---------- space (4px rhythm) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-30: 120px;
+
+  /* ---------- shape ---------- */
+  --r-xs: 3px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 24px;
+  --r-full: 999px;
+
+  /* ---------- layout ---------- */
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --nav-h: 76px;
+  --section-pad: clamp(72px, 9vw, 128px);
+
+  /* ---------- motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 300ms;
+  --dur-slow: 640ms;
+}
+
+/* Arabic headlines use Kufam (per-glyph fallback) and need more
+   leading for descenders; Latin headlines stay tight. */
+html[lang='ar'] {
+  --leading-display: 1.34;
+}
+html[lang='en'] {
+  --leading-display: 1.06;
+}
